@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESIC Ayurveda Medical Officer — 50-Day Interactive Study &amp; Motivation Command Center</title>
+<style>
+  :root {
+    --primary: #143A2B;
+    --primary-mid: #235E45;
+    --primary-soft: #E7F2EC;
+    --accent: #C28B2C;
+    --accent-dark: #9B6C1A;
+    --accent-soft: #FDF6E6;
+    --bg: #F3F6F4;
+    --surface: #FFFFFF;
+    --surface-2: #F9FBFA;
+    --text: #1B2821;
+    --muted: #586B60;
+    --border: #D4E0D9;
+    --success: #1E7A4C;
+    --success-soft: #E6F6EE;
+    --danger: #B9382C;
+    --danger-soft: #FDECEC;
+    --lockin-bg: #FEF9EC;
+    --lockin-border: #DFB55B;
+    --mock-bg: #EDF4FB;
+    --mock-border: #6D9ECE;
+    --cons-bg: #F4F0FA;
+    --cons-border: #8B72C2;
+    --shadow: 0 3px 12px rgba(20, 58, 43, 0.07);
+    --radius: 12px;
+  }
+  body.dark {
+    --primary: #1F5B43;
+    --primary-mid: #328562;
+    --primary-soft: #1B2D25;
+    --accent: #DDA440;
+    --accent-dark: #B68227;
+    --accent-soft: #2E2616;
+    --bg: #0E1612;
+    --surface: #15211B;
+    --surface-2: #1A2821;
+    --text: #E6F0EA;
+    --muted: #98AFA2;
+    --border: #273C31;
+    --success: #4CD48B;
+    --success-soft: #163225;
+    --danger: #F07367;
+    --danger-soft: #381C1A;
+    --lockin-bg: #262013;
+    --lockin-border: #A88332;
+    --mock-bg: #152435;
+    --mock-border: #4B7EB0;
+    --cons-bg: #211B2E;
+    --cons-border: #7860AB;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 64px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0E2B1F 0%, #143A2B 52%, #235E45 100%);
+    color: #fff;
+    padding: 20px 0 18px;
+    border-bottom: 4px solid var(--accent);
+    position: relative;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .rank-pill {
+    background: linear-gradient(90deg, #C28B2C, #DFAD52);
+    color: #14221B;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .save-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #D9F5E5;
+    cursor: pointer;
+  }
+  .save-status.warn {
+    background: rgba(221, 164, 64, 0.28);
+    border-color: #DDA440;
+    color: #FFF2CC;
+  }
+  .hero h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .hero-sub {
+    font-size: 0.88rem;
+    color: #CFE3D8;
+    margin-top: 2px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.81rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover { background: rgba(255,255,255,0.24); }
+  .btn:active { transform: scale(0.97); }
+  .btn-gold {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-gold:hover { background: var(--accent-dark); }
+  .btn-green {
+    background: #1E7A4C;
+    border-color: #1E7A4C;
+    color: #fff;
+  }
+  .btn-green:hover { background: #16603B; }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { background: var(--primary-soft); }
+  body.dark .btn-outline { color: var(--text); }
+
+  /* QUOTE STRIP */
+  .quote-strip {
+    margin-top: 14px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-left: 4px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .quote-title { font-size: 0.83rem; font-weight: 700; color: #F7D894; }
+  .quote-body { font-size: 0.82rem; color: #E2F0E8; }
+
+  /* STATS GRID */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #C3DDD0;
+  }
+  .stat-val {
+    font-size: 1.28rem;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+  .stat-sub { font-size: 0.72rem; color: #C5DDD0; }
+  .progress-wrap {
+    margin-top: 12px;
+    background: rgba(255,255,255,0.18);
+    height: 11px;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #E2B45A 0%, #6EE7B7 100%);
+    transition: width 0.3s ease;
+  }
+
+  /* STORAGE ALERT BANNER (Only shows if localStorage blocked) */
+  .storage-alert {
+    display: none;
+    background: #FFF4DC;
+    color: #5E3F07;
+    border: 1px solid #E5B95C;
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .storage-alert.show { display: flex; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 14px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .tab-btn {
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: var(--primary-soft); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* TODAY SPOTLIGHT + TIMER */
+  .top-duo {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 860px) {
+    .top-duo { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .top-duo .card { margin-bottom: 0; }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .card h2 {
+    font-size: 1.08rem;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+  }
+  body.dark .card h2 { color: #8DE0B4; }
+
+  /* TIMER */
+  .timer-display {
+    font-size: 2.45rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--primary);
+    margin: 6px 0 10px;
+    letter-spacing: 0.03em;
+  }
+  body.dark .timer-display { color: #7EE3AF; }
+  .timer-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .timer-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .timer-meta {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 9px;
+  }
+
+  /* 50-DAY HEATMAP */
+  .heatmap-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .hm-tile {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 2px;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface-2);
+    color: var(--muted);
+    transition: transform 0.1s;
+    position: relative;
+  }
+  .hm-tile:hover { transform: translateY(-2px); border-color: var(--primary-mid); }
+  .hm-tile.part { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+  .hm-tile.full { background: var(--success); border-color: var(--success); color: #fff; }
+  .hm-tile.is-today { box-shadow: 0 0 0 2.5px #2B7FFF; }
+  .hm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  /* FILTERS */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill {
+    padding: 5px 11px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--primary-mid);
+    color: #fff;
+    border-color: var(--primary-mid);
+  }
+  .search-input {
+    padding: 6px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 0.84rem;
+    min-width: 210px;
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  /* WEEK & DAY CARDS */
+  .week-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 11px 15px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .week-header h3 { font-size: 1rem; }
+  .week-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: rgba(255,255,255,0.2);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .day-list {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .day-card {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 15px;
+    transition: background 0.15s;
+  }
+  .day-card:last-child { border-bottom: none; }
+  .day-card.lockin { background: var(--lockin-bg); border-left: 5px solid var(--lockin-border); }
+  .day-card.mock { background: var(--mock-bg); border-left: 5px solid var(--mock-border); }
+  .day-card.consolidation { background: var(--cons-bg); border-left: 5px solid var(--cons-border); }
+  .day-card.completed { background: var(--success-soft); }
+  .day-card.highlight-pulse { animation: pulseBorder 1.8s ease; }
+  @keyframes pulseBorder {
+    0% { box-shadow: inset 0 0 0 3px var(--accent); }
+    100% { box-shadow: inset 0 0 0 0 transparent; }
+  }
+  .day-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .day-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .day-num {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .day-card.lockin .day-num { background: var(--accent-dark); }
+  .day-card.mock .day-num { background: #2A5C8F; }
+  .day-card.consolidation .day-num { background: #5A3E8A; }
+  .day-date { font-weight: 800; font-size: 0.9rem; color: var(--primary-mid); }
+  body.dark .day-date { color: #8AE0B3; }
+  .day-subject { font-weight: 700; font-size: 0.96rem; }
+  .today-tag {
+    background: #2B7FFF;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+    text-transform: uppercase;
+  }
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.83rem;
+  }
+  .info-box strong {
+    display: block;
+    font-size: 0.71rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary-mid);
+    margin-bottom: 2px;
+  }
+  body.dark .info-box strong { color: #7FD9AA; }
+  .rev-box strong { color: var(--accent-dark); }
+  body.dark .rev-box strong { color: #F0BC5E; }
+  .check-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .chk-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 9px;
+    border-radius: 7px;
+    user-select: none;
+  }
+  .chk-label.checked {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .chk-label input:checked + span { text-decoration: line-through; }
+  .mcq-input {
+    width: 96px;
+    padding: 5px 8px;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .note-input {
+    flex: 1;
+    min-width: 170px;
+    padding: 5px 9px;
+    font-size: 0.81rem;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+  body.dark th { color: #8DE0B4; }
+  tr:nth-child(even) td { background: var(--surface-2); }
+
+  /* TOGGLE */
+  .toggle-wrap {
+    display: inline-flex;
+    border: 1px solid var(--primary-mid);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .toggle-btn {
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border: none;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .toggle-btn.active { background: var(--primary); color: #fff; }
+
+  /* ZERO OMISSION */
+  .zo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 14px;
+  }
+  .zo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .zo-head {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 800;
+    padding: 10px 12px;
+    font-size: 0.89rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  body.dark .zo-head { color: #8DE0B4; }
+  .zo-mini-bar { height: 4px; background: var(--border); }
+  .zo-mini-fill { height: 100%; background: var(--success); transition: width 0.25s; }
+  .zo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.83rem;
+    cursor: pointer;
+  }
+  .zo-item:last-child { border-bottom: none; }
+  .zo-when { display: block; font-size: 0.75rem; color: var(--muted); }
+
+  /* MOCKS & MISTAKES */
+  .score-input {
+    width: 82px;
+    padding: 5px 7px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.82rem;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .mistake-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mistake-form input, .mistake-form select {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 0.84rem;
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .tag-red { color: var(--danger); background: var(--danger-soft); padding: 3px 9px; border-radius: 99px; font-weight: 800; font-size: 0.74rem; cursor: pointer; }
+  .tag-yel { color: var(--accent-dark); background: var(--accent-soft); padding: 3px 9px; border-radius: 99px; font-weight: 800; font-size: 0.74rem; cursor: pointer; }
+  .tag-grn { color: var(--success); background: var(--success-soft); padding: 3px 9px; border-radius: 99px; font-weight: 800; font-size: 0.74rem; cursor: pointer; }
+
+  /* FLASHCARD QUIZ BOX */
+  .quiz-box {
+    display: none;
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .quiz-box.show { display: block; }
+  .quiz-q { font-size: 1rem; font-weight: 800; margin: 8px 0; }
+  .quiz-a {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    margin: 10px auto;
+    max-width: 640px;
+    font-size: 0.9rem;
+  }
+
+  /* SAVE & SYNC CARDS */
+  .save-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .save-option {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary-mid);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .save-option.featured { border-top-color: var(--accent); background: var(--accent-soft); }
+  .save-option h3 { font-size: 0.95rem; color: var(--primary); }
+  body.dark .save-option h3 { color: #8DE0B4; }
+  .save-option p { font-size: 0.82rem; color: var(--muted); }
+  .sync-box {
+    width: 100%;
+    min-height: 70px;
+    padding: 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    font-family: monospace;
+    font-size: 0.76rem;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  /* FLOATING SAVE BAR & TOAST */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #143A2B;
+    color: #fff;
+    border: 2px solid #6EE7B7;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 9999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  body.in-app .web-only { display: none !important; }
+  @media (max-width: 700px) {
+    .card table { display: block; overflow-x: auto; }
+    .card table th, .card table td { min-width: 110px; }
+    .search-input { width: 100%; min-width: 0; }
+    .hero h1 { font-size: 1.2rem; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #111 !important; padding: 0; font-size: 11px; }
+    .hero-actions, .tabs, .filter-bar, .no-print, .top-duo, .storage-alert, .toast, #confettiCanvas { display: none !important; }
+    .panel { display: block !important; }
+    #tab-save { display: none !important; }
+    .hero { background: #143A2B !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14px; }
+    .day-card, .zo-card, tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div class="toast" id="toast">Progress Saved!</div>
+
+<!-- EMBEDDED SNAPSHOT STATE: Automatically populated when you click "Save Updated HTML File" -->
+<script id="EMBEDDED_STATE_SCRIPT" type="application/json">null</script>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <div>
+        <div class="brand-row">
+          <span class="rank-pill" id="rankBadge">Level 1 &bull; Shishya</span>
+          <span class="save-status" id="saveStatusPill" onclick="openSaveTab()">Checking Storage...</span>
+        </div>
+        <h1>ESIC Ayurveda Medical Officer — 50-Day Study Command Center</h1>
+        <div class="hero-sub">13 Dec 2026 – 31 Jan 2027 &bull; 100% Brihattrayee, Laghutrayee, Kashyapa &amp; All 15+ BAMS Subjects &bull; 1–3–7 &amp; 6+1 Method</div>
+      </div>
+      <div class="hero-actions no-print">
+        <button class="btn btn-green" onclick="manualSaveNow()" title="Save immediately to browser storage">&#128190; Save Now</button>
+        <button class="btn btn-gold web-only" onclick="downloadSelfSavedHTML()" title="Downloads a fresh HTML file with ALL your ticks &amp; notes permanently baked inside">&#11015; Save Updated HTML</button>
+        <button class="btn" onclick="toggleDarkMode()" id="darkBtn">&#127769; Dark Mode</button>
+        <button class="btn web-only" onclick="window.print()">&#128424; Print PDF</button>
+      </div>
+    </div>
+
+    <div class="quote-strip">
+      <div>
+        <div class="quote-title" id="quoteTitle"></div>
+        <div class="quote-body" id="quoteBody"></div>
+      </div>
+      <button class="btn no-print" style="padding:4px 10px; font-size:0.74rem;" onclick="nextQuote()">Next Motivation &rarr;</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Syllabus Mastery</div>
+        <div class="stat-val" id="statPct">0%</div>
+        <div class="stat-sub" id="statXP">0 XP earned</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Days Completed</div>
+        <div class="stat-val" id="statDays">0 / 50</div>
+        <div class="stat-sub" id="statTasks">0 / 250 daily slots</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Study Streak</div>
+        <div class="stat-val" id="statStreak">0 Days</div>
+        <div class="stat-sub" id="statCountdown">50-Day Sprint</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">MCQs Solved</div>
+        <div class="stat-val" id="statMCQs">0</div>
+        <div class="stat-sub">Target: 5,000+ MCQs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Samhita Checklist</div>
+        <div class="stat-val" id="statZO">0 / 43</div>
+        <div class="stat-sub" id="statFocusMins">0 min timer logged</div>
+      </div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="storage-alert no-print" id="storageAlert">
+    <div><strong>Notice:</strong> Your current viewer/browser is blocking automatic browser storage (common inside preview apps or incognito mode). Click <strong>"Save Updated HTML"</strong> after studying to save all your ticks &amp; notes permanently into a file!</div>
+    <button class="btn btn-gold web-only" onclick="downloadSelfSavedHTML()">&#11015; Save Updated HTML</button>
+  </div>
+
+  <nav class="tabs no-print">
+    <button class="tab-btn active" data-tab="timetable" onclick="switchTab('timetable')">1. Today &amp; 50-Day Plan</button>
+    <button class="tab-btn" data-tab="routine" onclick="switchTab('routine')">2. Daily 1–3–7 Routine</button>
+    <button class="tab-btn" data-tab="checklist" onclick="switchTab('checklist')">3. Zero-Omission Checklist</button>
+    <button class="tab-btn" data-tab="mocks" onclick="switchTab('mocks')">4. Mocks &amp; Mistake Quiz</button>
+    <button class="tab-btn" data-tab="save" onclick="switchTab('save')">5. Save &amp; Sync Center</button>
+  </nav>
+
+  <!-- TAB 1: TODAY + 50-DAY TIMETABLE -->
+  <section id="tab-timetable" class="panel active">
+    <div class="top-duo no-print">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="todayHeading">Today's Mission Spotlight</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline" style="padding:4px 10px; font-size:0.76rem;" onclick="shiftSpotlight(-1)">&larr; Prev Day</button>
+            <button class="btn btn-outline" style="padding:4px 10px; font-size:0.76rem;" onclick="jumpToCurrentDay()">Today</button>
+            <button class="btn btn-outline" style="padding:4px 10px; font-size:0.76rem;" onclick="shiftSpotlight(1)">Next Day &rarr;</button>
+          </div>
+        </div>
+        <div id="todayMount"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Focus Study Timer</h2>
+          <span style="font-size:0.76rem; color:var(--muted); font-weight:700;" id="timerLabel">Ready</span>
+        </div>
+        <div class="timer-display" id="timerDisplay">45:00</div>
+        <div class="timer-presets">
+          <button class="pill" onclick="setTimer(25, 'Pomodoro Sprint')">25m</button>
+          <button class="pill" onclick="setTimer(30, 'Bedtime Lock')">30m Bed</button>
+          <button class="pill active" onclick="setTimer(45, 'Sutra / MCQ Slot')">45m Slot</button>
+          <button class="pill" onclick="setTimer(60, 'Morning 1-3-7 Rev')">60m Rev</button>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-green" id="timerStartBtn" onclick="toggleTimer()">&#9654; Start</button>
+          <button class="btn btn-outline" onclick="resetTimer()">&#8634; Reset</button>
+          <button class="btn btn-outline" onclick="logManualMins()">+30m Log</button>
+        </div>
+        <div class="timer-meta" id="timerMeta">Total focus time logged: <strong>0 hrs 0 min</strong></div>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <div class="card-head">
+        <h2>50-Day Progress Heatmap (Click Any Day to Jump)</h2>
+        <span style="font-size:0.78rem; color:var(--muted);">13 Dec 2026 &rarr; 31 Jan 2027</span>
+      </div>
+      <div class="heatmap-wrap" id="heatmapGrid"></div>
+      <div class="hm-legend">
+        <span><i class="dot" style="background:var(--surface-2); border:1px solid var(--border)"></i>Pending</span>
+        <span><i class="dot" style="background:var(--accent-soft); border:1px solid var(--accent)"></i>In Progress</span>
+        <span><i class="dot" style="background:var(--success)"></i>Day Completed (5/5)</span>
+        <span><i class="dot" style="border:2px solid #2B7FFF"></i>Today's Date</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Official Exam Facts (checked 13 Dec 2026)</h2></div>
+      <ul style="padding-left:20px; font-size:0.88rem; line-height:1.7;">
+        <li><strong>Notification:</strong> ESIC/NIA 2/2026, dated 30 October 2026.</li>
+        <li><strong>Last date to apply: 15 December 2026</strong>, online at www.nia.nic.in.</li>
+        <li><strong>AMO posts:</strong> 19 (UR 10, OBC 4, SC 4, EWS 1; 3 reserved for PwBD). Pay Level 10.</li>
+        <li><strong>Selection:</strong> Written exam 80% + Interview 20%.</li>
+        <li><strong>Syllabus &amp; pattern:</strong> read NIA's notice of 9 November 2026 and the 30 November clarifications before fixing your mock format.</li>
+      </ul>
+    </div>
+
+    <div class="filter-bar no-print">
+      <div class="filter-group" id="weekPills"></div>
+      <div class="filter-group">
+        <select id="statusFilter" class="search-input" style="min-width:135px" onchange="renderTimetable()">
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending Only</option>
+          <option value="done">Completed Only</option>
+        </select>
+        <input type="text" id="searchBox" class="search-input" placeholder="Search topic, Samhita, chapter..." oninput="renderTimetable()">
+      </div>
+    </div>
+    <div id="timetableMount"></div>
+  </section>
+
+  <!-- TAB 2: DAILY ROUTINE -->
+  <section id="tab-routine" class="panel">
+    <div class="card">
+      <h2>Daily Execution Routine (Sunday – Friday)</h2>
+      <div class="toggle-wrap no-print">
+        <button class="toggle-btn active" id="btn6hr" onclick="setTrack('6hr')">6-Hour Core Track (With PG / Duties)</button>
+        <button class="toggle-btn" id="btn8hr" onclick="setTrack('8hr')">8-Hour Intensive Track (Full-Time)</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:22%">Daily Slot</th><th style="width:13%" id="durColHead">Duration (6-Hr)</th><th style="width:41%">Exact Action</th><th style="width:24%">Why It Works</th></tr>
+        </thead>
+        <tbody id="routineBody"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Three Simple Rules for Ayurveda &amp; Modern Retention</h2>
+      <ul style="padding-left:20px; font-size:0.9rem; line-height:1.8;">
+        <li><strong>Never passively re-read:</strong> Cover the right-hand side of your 1-page table or close the book and recall counts, <em>Chikitsa Sutras</em>, and drugs aloud.</li>
+        <li><strong>Compare confusable facts side-by-side:</strong> Put <em>Charaka vs. Sushruta vs. Vagbhata</em> counts, <em>Vamana vs. Virechana Vyapad</em>, and <em>Shodhana/Marana</em> media on one comparative page.</li>
+        <li><strong>Protect Morning Review &amp; Saturday Lock-In:</strong> On hectic days, trim new reading by 30 minutes rather than skipping Morning 1–3–7 recall or the Saturday 150-MCQ test.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 3: ZERO OMISSION CHECKLIST -->
+  <section id="tab-checklist" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <h2>Zero-Omission Master Verification Checklist</h2>
+        <span style="font-size:0.82rem; font-weight:700; color:var(--success);" id="zoSummaryBadge">0 / 43 Completed</span>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:14px;">Every single Sthana of Charaka (8), Sushruta (6), Ashtanga Hridaya (6), Laghutrayee, Kashyapa, Minor Samhitas, and all 15+ BAMS &amp; Modern/ESIC subjects.</p>
+      <div class="zo-grid" id="zoMount"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MOCKS & MISTAKE LOG -->
+  <section id="tab-mocks" class="panel">
+    <div class="card">
+      <h2>Saturday Lock-In &amp; Final Full-Length Mock Score Tracker</h2>
+      <table>
+        <thead>
+          <tr><th>Date &amp; Day</th><th>Test Scope</th><th>Target</th><th>Score</th><th>Accuracy %</th><th>Weak Topic to Fix</th></tr>
+        </thead>
+        <tbody id="mockBody"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>Interactive Mistake Notebook &amp; Active-Recall Flashcard Quiz</h2>
+        <button class="btn btn-gold no-print" onclick="startQuiz()">&#9889; Quiz My Red &amp; Yellow Mistakes</button>
+      </div>
+
+      <div class="quiz-box no-print" id="quizBox">
+        <div style="font-size:0.78rem; font-weight:800; color:var(--accent-dark); text-transform:uppercase;" id="quizCounter">Card 1 of 1</div>
+        <div class="quiz-q" id="quizSubject"></div>
+        <div class="quiz-a" id="quizAnswer" style="display:none;"></div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn btn-outline" id="revealBtn" onclick="revealQuizAnswer()">Show Answer / Fact</button>
+          <button class="btn btn-green" onclick="markQuizMastered()">&#10003; Got It! Upgrade Tag</button>
+          <button class="btn btn-gold" onclick="nextQuizCard()">Next Card &rarr;</button>
+          <button class="btn btn-outline" onclick="closeQuiz()">Close Quiz</button>
+        </div>
+      </div>
+
+      <div class="mistake-form no-print">
+        <input type="text" id="mSubject" placeholder="Subject / Samhita (e.g., Charaka Sutra 25)" style="flex:1; min-width:165px">
+        <input type="text" id="mCue" placeholder="Question / Prompt (e.g., Agrya for Shotha?)" style="flex:1.2; min-width:185px">
+        <input type="text" id="mFact" placeholder="Exact Answer / Fact to recall..." style="flex:1.5; min-width:205px">
+        <select id="mTag">
+          <option value="RED">RED (Forgot Fact)</option>
+          <option value="YELLOW">YELLOW (Confused)</option>
+          <option value="GREEN">GREEN (Mastered)</option>
+        </select>
+        <button class="btn btn-green" onclick="addMistake()">+ Add</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:17%">Subject / Samhita</th><th style="width:28%">Question / Cue</th><th style="width:33%">Exact Fact to Recall</th><th style="width:11%">Tag</th><th style="width:11%" class="no-print">Action</th></tr>
+        </thead>
+        <tbody id="mistakeBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 5: SAVE & SYNC CENTER -->
+  <section id="tab-save" class="panel">
+    <div class="card">
+      <h2>Bulletproof Saving &amp; Device Sync Center</h2>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:8px;">If you ever had trouble saving inside a mobile file viewer or browser preview, you now have <strong>several ways</strong> to back up your data:</p>
+
+      <div class="save-grid">
+        <div class="save-option featured web-only">
+          <div>
+            <h3>&#11088; Method 1 (Best): Save Updated HTML File</h3>
+            <p style="margin-top:6px;">Bakes <strong>100% of your checkboxes, notes, streak, timer, mock scores, and mistake log directly inside a new HTML file</strong>. Open that saved file on any phone or PC later — everything is still there even if browser storage is cleared or blocked!</p>
+          </div>
+          <button class="btn btn-gold web-only" style="justify-content:center;" onclick="downloadSelfSavedHTML()">&#11015; Download Saved HTML Snapshot</button>
+        </div>
+
+        <div class="save-option">
+          <div>
+            <h3>&#128190; Method 2: Browser Auto-Save (Local + IndexedDB)</h3>
+            <p style="margin-top:6px;">Every tick and note auto-saves immediately to both <code>localStorage</code> and <code>IndexedDB</code> when opened in normal Chrome, Edge, Firefox, or Safari.</p>
+            <p style="margin-top:6px; font-weight:700; color:var(--primary);" id="storageDiagnostic">Checking...</p>
+          </div>
+          <button class="btn btn-green" style="justify-content:center;" onclick="manualSaveNow()">&#10003; Force Save to Browser Now</button>
+        </div>
+
+        <div class="save-option">
+          <div>
+            <h3>&#128241; Method 3: Phone &harr; Laptop Sync Code</h3>
+            <p style="margin-top:6px;">Copy this compact code and send it to yourself on WhatsApp or Notes. Paste it on another device to sync instantly.</p>
+          </div>
+          <textarea class="sync-box" id="syncCodeBox" placeholder="Click 'Generate Sync Code' or paste a code here to restore..."></textarea>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="generateSyncCode()">Generate &amp; Copy Code</button>
+            <button class="btn btn-green" onclick="restoreFromSyncCode()">Restore From Code</button>
+          </div>
+        </div>
+
+        <div class="save-option">
+          <div>
+            <h3>&#128194; Method 4: JSON Backup File &amp; Reset</h3>
+            <p style="margin-top:6px;">Export a lightweight <code>.json</code> backup file for Google Drive, or restore an earlier backup anytime.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline web-only" onclick="exportBackup()">Export JSON</button>
+            <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">Import JSON</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+            <button class="btn" style="background:var(--danger); border-color:var(--danger);" onclick="resetProgress()">Reset All</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = {"weeks": [{"id": "W1", "title": "Week 1: Kayachikitsa & Modern Medicine", "dates": "13 Dec – 19 Dec 2026", "color": "#143A2B"}, {"id": "W2", "title": "Week 2: Roga Nidana & Panchakarma", "dates": "20 Dec – 26 Dec 2026", "color": "#1E4D3B"}, {"id": "W3", "title": "Week 3: Shalya Tantra & Shalakya Tantra", "dates": "27 Dec 2026 – 2 Jan 2027", "color": "#245D47"}, {"id": "W4", "title": "Week 4: Prasuti, Stri Roga & Kaumarabhritya", "dates": "3 Jan – 9 Jan 2027", "color": "#2E6140"}, {"id": "W5", "title": "Week 5: Dravyaguna + Rasashastra & BK", "dates": "10 Jan – 16 Jan 2027", "color": "#3C6245"}, {"id": "W6", "title": "Week 6: Sharira, Agada, Swasthavritta/ESIC, Padartha & Research", "dates": "17 Jan – 23 Jan 2027", "color": "#234C43"}, {"id": "W7", "title": "Final 8 Days: Rapid Consolidation & 3 Full Mocks", "dates": "24 Jan – 31 Jan 2027", "color": "#8E631D"}], "days": [{"day": 1, "date_iso": "2026-12-13", "date_disp": "Sun, 13 Dec 2026", "date_short": "13 Dec (Sun)", "week": "W1", "kind": "Study", "subject": "Kayachikitsa + Modern Medicine", "bams_mod": "Ayurveda: Rasayana, Vajikarana, Jwara, Raktapitta | Modern: Fever, Infectious Diseases & General Medicine basics", "samhita": "Charaka Chikitsa Ch. 1–4; Ashtanga Hridaya Chikitsa Ch. 1–2 & Uttara Ch. 39–40; Sushruta Uttaratantra Ch. 39, 45", "daily_slot": "Charaka Sutra Ch. 1–3", "rev_cue": "Day 0 Bedtime Lock only (Start your Mistake Notebook today)"}, {"day": 2, "date_iso": "2026-12-14", "date_disp": "Mon, 14 Dec 2026", "date_short": "14 Dec (Mon)", "week": "W1", "kind": "Study", "subject": "Kayachikitsa + Modern Medicine", "bams_mod": "Ayurveda: Gulma, Prameha, Kushtha, Shwitra, Rajayakshma | Modern: Endocrine (Diabetes, Thyroid), Dermatology & TB", "samhita": "Charaka Chikitsa Ch. 5–8; Ashtanga Hridaya Chikitsa Ch. 5, 12, 14, 19–20; Sushruta Uttaratantra Ch. 41–42", "daily_slot": "Charaka Sutra Ch. 4–6", "rev_cue": "Revise Day 1 (1-day recall: Jwara, Raktapitta, Rasayana, Ch. Sutra 1–3)"}, {"day": 3, "date_iso": "2026-12-15", "date_disp": "Tue, 15 Dec 2026", "date_short": "15 Dec (Tue)", "week": "W1", "kind": "Study", "subject": "Kayachikitsa + Modern Medicine", "bams_mod": "Ayurveda: Unmada, Apasmara, Kshatakshina, Urustambha, Shotha, Udara, Arsha | Modern: Psychiatry, Epilepsy, Edema, Liver/Ascites & GI", "samhita": "Charaka Chikitsa Ch. 9–14, 27; Ashtanga Hridaya Chikitsa Ch. 8, 15, 17; Sushruta Uttaratantra Ch. 60–62", "daily_slot": "Charaka Sutra Ch. 7–9", "rev_cue": "Revise Day 2 (1-day recall: Prameha, Kushtha, Gulma, Ch. Sutra 4–6)"}, {"day": 4, "date_iso": "2026-12-16", "date_disp": "Wed, 16 Dec 2026", "date_short": "16 Dec (Wed)", "week": "W1", "kind": "Study", "subject": "Kayachikitsa + Modern Medicine", "bams_mod": "Ayurveda: Grahani, Pandu, Kamala, Hikka, Shwasa, Kasa | Modern: Hematology (Anemias), Hepatobiliary & Respiratory (Asthma, COPD, Pneumonia)", "samhita": "Charaka Chikitsa Ch. 15–18; Ashtanga Hridaya Chikitsa Ch. 3–4, 10, 16; Sushruta Uttaratantra Ch. 44, 50–52", "daily_slot": "Charaka Sutra Ch. 10–12", "rev_cue": "Revise Day 3 (1d) + Day 1 (3d tables: Jwara/Raktapitta)"}, {"day": 5, "date_iso": "2026-12-17", "date_disp": "Thu, 17 Dec 2026", "date_short": "17 Dec (Thu)", "week": "W1", "kind": "Study", "subject": "Kayachikitsa + Modern Medicine", "bams_mod": "Ayurveda: Atisara, Chhardi, Visarpa, Trishna, Madatyaya, Dwivraniya/Trimarmiya, Hridroga | Modern: CVS (HTN, IHD, MI, CHF, Rheumatic Fever) & Renal", "samhita": "Charaka Chikitsa Ch. 19–22, 24–26; Ashtanga Hridaya Chikitsa Ch. 6–7, 9, 11, 13, 18; Sushruta Uttaratantra Ch. 40, 43, 46–49, 53–59", "daily_slot": "Charaka Sutra Ch. 13–15", "rev_cue": "Revise Day 4 (1d) + Day 2 (3d tables: Prameha/Kushtha)"}, {"day": 6, "date_iso": "2026-12-18", "date_disp": "Fri, 18 Dec 2026", "date_short": "18 Dec (Fri)", "week": "W1", "kind": "Study", "subject": "Kayachikitsa + Modern Medicine", "bams_mod": "Ayurveda: Vatavyadhi, Vatarakta, Amavata, Medoroga, Sthaulya | Modern: Neurology (Stroke, Parkinson's), Rheumatology & Emergency Medicine", "samhita": "Charaka Chikitsa Ch. 28–29; Ashtanga Hridaya Chikitsa Ch. 21–22", "daily_slot": "Revise Charaka Sutra Ch. 1–15 counts & 50 Mahakashaya summary", "rev_cue": "Revise Day 5 (1d) + Day 3 (3d tables: Udara/Shotha/Unmada)"}, {"day": 7, "date_iso": "2026-12-19", "date_disp": "Sat, 19 Dec 2026", "date_short": "19 Dec (Sat)", "week": "W1", "kind": "Lock-In", "subject": "SATURDAY LOCK-IN — Week 1 (Zero New Topics)", "bams_mod": "Active recall of all Week 1 Kayachikitsa + Modern Medicine 1-page tables (Jwara to Vatavyadhi)", "samhita": "Rapid scan: Charaka Chikitsa 1–22, 24–29; AH Chikitsa 1–22; Su Uttara 39–62; Ch Sutra 1–15", "daily_slot": "150-MCQ Timed Test (Week 1) + Error Analysis", "rev_cue": "7-Day Lock-In: Tag missed items Red in Mistake Notebook"}, {"day": 8, "date_iso": "2026-12-20", "date_disp": "Sun, 20 Dec 2026", "date_short": "20 Dec (Sun)", "week": "W2", "kind": "Study", "subject": "Roga Nidana & Vikriti Vigyana", "bams_mod": "Ayurveda: Nidana Panchaka, Shatkriyakala, Dosha-Dushya-Srotas Dushti, Ama, Rogamarga | Modern: General Pathology (Cell Injury, Inflammation, Neoplasia)", "samhita": "Charaka Nidana Ch. 1–8; Charaka Vimana Ch. 1–4", "daily_slot": "Charaka Sutra Ch. 16–18", "rev_cue": "Revise Day 6 (1d: Vatavyadhi) + Week 1 Red Mistake Log (20 min)"}, {"day": 9, "date_iso": "2026-12-21", "date_disp": "Mon, 21 Dec 2026", "date_short": "21 Dec (Mon)", "week": "W2", "kind": "Study", "subject": "Roga Nidana & Vikriti Vigyana", "bams_mod": "Ayurveda: Trividha/Ashtavidha/Dashavidha Pariksha, Arishta, Sadhyasadhyata, Upadrava | Modern: Hematology, Immunology & Clinical Microbiology", "samhita": "Charaka Vimana Ch. 5–8; Charaka Indriya Ch. 1–12", "daily_slot": "Charaka Sutra Ch. 19–21", "rev_cue": "Revise Day 8 (1d: Ch Nidana 1–8, Vimana 1–4)"}, {"day": 10, "date_iso": "2026-12-22", "date_disp": "Tue, 22 Dec 2026", "date_short": "22 Dec (Tue)", "week": "W2", "kind": "Study", "subject": "Roga Nidana & Vikriti Vigyana", "bams_mod": "Ayurveda: Systemic Vyadhi Nidana & Differential Diagnosis (Jwara to Vatavyadhi) | Modern: Systemic Pathology, Clinical Biochemistry & Lab Reference Values", "samhita": "Sushruta Nidana Ch. 1–16; Ashtanga Hridaya Nidana Ch. 1–16", "daily_slot": "Charaka Sutra Ch. 22–24", "rev_cue": "Revise Day 9 (1d: Indriya 1–12) + Day 8 (3d tables)"}, {"day": 11, "date_iso": "2026-12-23", "date_disp": "Wed, 23 Dec 2026", "date_short": "23 Dec (Wed)", "week": "W2", "kind": "Study", "subject": "Roga Nidana (AM) + Panchakarma (PM)", "bams_mod": "AM: Madhava Nidana sequence & unique diseases (Amavata, Shlipada, etc.) + ECG/X-ray basics | PM: Deepana-Pachana, Snehana, Swedana (Purvakarma)", "samhita": "Madhava Nidana (Purvardha & Uttarardha); Sushruta Chikitsa Ch. 31–32; Charaka Siddhi Ch. 1–2", "daily_slot": "Charaka Sutra Ch. 25–26 (Agrya & Atreyabhadrakapyiya)", "rev_cue": "Revise Day 10 (1d: Su/AH Nidana) + Day 8 (3d: Ch Nidana/Vimana)"}, {"day": 12, "date_iso": "2026-12-24", "date_disp": "Thu, 24 Dec 2026", "date_short": "24 Dec (Thu)", "week": "W2", "kind": "Study", "subject": "Panchakarma", "bams_mod": "Vamana, Virechana, Samsarjana Krama, Samyak/Ayoga/Atiyoga, Vyapad & Management, Kalpa formulations", "samhita": "Charaka Kalpa Ch. 1–12; Charaka Siddhi Ch. 3–6; Sushruta Chikitsa Ch. 33–34; Ashtanga Hridaya Kalpa-Siddhi Ch. 1–3", "daily_slot": "Charaka Sutra Ch. 27–28", "rev_cue": "Revise Day 11 (1d: Madhava Nidana/Snehana-Swedana) + Day 9 (3d: Indriya)"}, {"day": 13, "date_iso": "2026-12-25", "date_disp": "Fri, 25 Dec 2026", "date_short": "25 Dec (Fri)", "week": "W2", "kind": "Study", "subject": "Panchakarma", "bams_mod": "Basti (Niruha, Anuvasana, Uttara, Basti Yantra, 8 Basti Dosha, 12 Vyapad), Nasya, Raktamokshana, Kerala Panchakarma & Physiotherapy basics", "samhita": "Charaka Siddhi Ch. 7–12; Sushruta Chikitsa Ch. 35–40; Ashtanga Hridaya Kalpa-Siddhi Ch. 4–6; Sharangadhara Uttara Khanda", "daily_slot": "Charaka Sutra Ch. 29–30", "rev_cue": "Revise Day 12 (1d: Vamana/Virechana/Kalpa) + Day 10 (3d: Lab values)"}, {"day": 14, "date_iso": "2026-12-26", "date_disp": "Sat, 26 Dec 2026", "date_short": "26 Dec (Sat)", "week": "W2", "kind": "Lock-In", "subject": "SATURDAY LOCK-IN — Week 2 (Zero New Topics)", "bams_mod": "Revise Roga Nidana & Panchakarma tables (60%) + Week 1 Kayachikitsa Mistake Log (40%)", "samhita": "Rapid scan: Ch Nidana/Vimana/Indriya/Kalpa/Siddhi; Su/AH Nidana; Su Chi 31–40; AH K-S 1–6; Madhava Nidana; Ch Sutra 16–30", "daily_slot": "150-MCQ Cumulative Test (Weeks 1–2)", "rev_cue": "7-Day Lock-In + Day 14 Sweep of Week 1 Red items"}, {"day": 15, "date_iso": "2026-12-27", "date_disp": "Sun, 27 Dec 2026", "date_short": "27 Dec (Sun)", "week": "W3", "kind": "Study", "subject": "Shalya Tantra", "bams_mod": "Ayurveda: Trividha Karma, Yantra (101), Shastra (20), Anushastra, Kshara, Agnikarma, Jalauka, Raktamokshana, Bandhana | Modern: Sterilization, Anesthesia, Sutures, Shock", "samhita": "Sushruta Sutra Ch. 1–20", "daily_slot": "Ashtanga Hridaya Sutra Ch. 1–3", "rev_cue": "Revise Day 13 (1d: Basti/Nasya/Siddhi 7–12) + Day 12 (3d: Kalpa)"}, {"day": 16, "date_iso": "2026-12-28", "date_disp": "Mon, 28 Dec 2026", "date_short": "28 Dec (Mon)", "week": "W3", "kind": "Study", "subject": "Shalya Tantra", "bams_mod": "Ayurveda: Vrana (Shuddha, Dushta, Sadyovrana), Shashti Upakrama, Vrana Shopha, Vidradhi, Nadivrana | Modern: Wound Healing, Ulcers, Abscess, Burns & Trauma", "samhita": "Sushruta Sutra Ch. 21–35; Sushruta Chikitsa Ch. 1–5", "daily_slot": "Ashtanga Hridaya Sutra Ch. 4–6", "rev_cue": "Revise Day 15 (1d: Yantra/Shastra/Kshara/Agni, Su Sutra 1–20)"}, {"day": 17, "date_iso": "2026-12-29", "date_disp": "Tue, 29 Dec 2026", "date_short": "29 Dec (Tue)", "week": "W3", "kind": "Study", "subject": "Shalya Tantra", "bams_mod": "Ayurveda: Arsha, Bhagandara, Ashmari, Mudhagarbha, Udara Shalya, Prameha Pidaka | Modern: Anorectal Surgery, Urolithiasis, Hernia & Acute Abdomen", "samhita": "Sushruta Sutra Ch. 36–46; Sushruta Chikitsa Ch. 6–15", "daily_slot": "Ashtanga Hridaya Sutra Ch. 7–9", "rev_cue": "Revise Day 16 (1d: Vrana & Shashti Upakrama) + Week 1 Mistake Log (15 min)"}, {"day": 18, "date_iso": "2026-12-30", "date_disp": "Wed, 30 Dec 2026", "date_short": "30 Dec (Wed)", "week": "W3", "kind": "Study", "subject": "Shalya Tantra", "bams_mod": "Ayurveda: Bhagna (12 Kandabhagna, 6 Sandhimukta), Granthi, Arbuda, Galaganda, Apachi, Shlipada, Shuka & Kshudra Roga, Marma injury | Modern: Orthopedics & Breast/Thyroid Surgery", "samhita": "Sushruta Chikitsa Ch. 16–30; Ashtanga Hridaya Uttara Ch. 25–34", "daily_slot": "Ashtanga Hridaya Sutra Ch. 10–12", "rev_cue": "Revise Day 17 (1d: Arsha/Bhagandara/Ashmari) + Day 15 (3d: Su Sutra 1–20)"}, {"day": 19, "date_iso": "2026-12-31", "date_disp": "Thu, 31 Dec 2026", "date_short": "31 Dec (Thu)", "week": "W3", "kind": "Study", "subject": "Shalakya Tantra (Netra)", "bams_mod": "Ayurveda: Netra Sharira, 76 Netra Rogas (Sandhi, Vartma, Shukla, Krishna, Sarva, Drishtigata), Kriyakalpa | Modern: Ophthalmology (Cataract, Glaucoma, Conjunctivitis, Optics)", "samhita": "Sushruta Uttaratantra Ch. 1–19; Ashtanga Hridaya Uttara Ch. 8–16", "daily_slot": "Ashtanga Hridaya Sutra Ch. 13–15", "rev_cue": "Revise Day 18 (1d: Bhagna/Granthi/Kshudra) + Day 16 (3d: Vrana)"}, {"day": 20, "date_iso": "2027-01-01", "date_disp": "Fri, 01 Jan 2027", "date_short": "01 Jan (Fri)", "week": "W3", "kind": "Study", "subject": "Shalakya Tantra (ENT & Shira)", "bams_mod": "Ayurveda: Karna Roga (28), Nasa Roga (31), Mukha Roga (65), Shira Roga (11) | Modern: ENT (CSOM, Sinusitis, DNS, Tonsillitis, Epistaxis, Vertigo)", "samhita": "Sushruta Uttaratantra Ch. 20–26; Ashtanga Hridaya Uttara Ch. 17–24", "daily_slot": "Comparative table drill: Sushruta vs. Vagbhata Shalakya counts (76 vs 94 Netra, 65 vs 75 Mukha)", "rev_cue": "Revise Day 19 (1d: 76 Netra Rogas & Kriyakalpa) + Day 17 (3d: Ashmari/Bhagandara)"}, {"day": 21, "date_iso": "2027-01-02", "date_disp": "Sat, 02 Jan 2027", "date_short": "02 Jan (Sat)", "week": "W3", "kind": "Lock-In", "subject": "SATURDAY LOCK-IN — Week 3 (Zero New Topics)", "bams_mod": "Revise Shalya & Shalakya tables (60%) + Week 2 Roga Nidana & Panchakarma Mistake Log (40%)", "samhita": "Rapid scan: Su Sutra 1–46; Su Chi 1–30; Su Uttara 1–26; AH Sutra 1–15; AH Uttara 8–34", "daily_slot": "150-MCQ Cumulative Test (Weeks 1–3)", "rev_cue": "7-Day Lock-In + Day 14 Sweep of Week 2 Red items"}, {"day": 22, "date_iso": "2027-01-03", "date_disp": "Sun, 03 Jan 2027", "date_short": "03 Jan (Sun)", "week": "W4", "kind": "Study", "subject": "Prasuti Tantra & Stri Roga", "bams_mod": "Ayurveda: Artava, Rajaswala, Ritumati, Garbhadhana, Masanumasika Garbha Vriddhi, Dauhrida, Garbhini Paricharya | Modern: Reproductive Physiology, Placenta & Antenatal Care", "samhita": "Charaka Sharira Ch. 2–4; Sushruta Sharira Ch. 2–3; Ashtanga Hridaya Sharira Ch. 1", "daily_slot": "Ashtanga Hridaya Sutra Ch. 16–18", "rev_cue": "Revise Day 20 (1d: Karna-Nasa-Mukha counts) + Day 19 (3d: 76 Netra Rogas)"}, {"day": 23, "date_iso": "2027-01-04", "date_disp": "Mon, 04 Jan 2027", "date_short": "04 Jan (Mon)", "week": "W4", "kind": "Study", "subject": "Prasuti Tantra & Stri Roga", "bams_mod": "Ayurveda: Garbhavyapad (Garbhasrava/Pata, Upavishtaka, Nagodara, Makkalla), Prasava (4 Avastha), Mudhagarbha, Sutika Paricharya & Roga | Modern: Normal/Abnormal Labor, PPH, Pre-eclampsia", "samhita": "Charaka Sharira Ch. 8; Sushruta Sharira Ch. 10; Ashtanga Hridaya Sharira Ch. 2", "daily_slot": "Ashtanga Hridaya Sutra Ch. 19–21", "rev_cue": "Revise Day 22 (1d: Masanumasika Garbha & Garbhini Paricharya)"}, {"day": 24, "date_iso": "2027-01-05", "date_disp": "Tue, 05 Jan 2027", "date_short": "05 Jan (Tue)", "week": "W4", "kind": "Study", "subject": "Stri Roga", "bams_mod": "Ayurveda: 20 Yonivyapad, Asrigdara, Artavadushti, Vandhyatva, Shweta Pradara, Stana Roga, Shukra/Stanya Dushti | Modern: Gynecology (PCOS, Fibroid, Endometriosis, PID, Contraception)", "samhita": "Charaka Chikitsa Ch. 30 (Complete Yoni-Shukra-Stanya)", "daily_slot": "Ashtanga Hridaya Sutra Ch. 22–24", "rev_cue": "Revise Day 23 (1d: Garbhavyapad & Sutika) + Week 2 Mistake Log (15 min)"}, {"day": 25, "date_iso": "2027-01-06", "date_disp": "Wed, 06 Jan 2027", "date_short": "06 Jan (Wed)", "week": "W4", "kind": "Study", "subject": "Kaumarabhritya (Part 1)", "bams_mod": "Ayurveda: Navajata Shishu Paricharya, Pranapratyagamana, Samskara (16), Lehana, Swarnaprashana, Stanya & Dhatri | Modern: Neonatology (APGAR, Resuscitation, Jaundice, Sepsis, Breastfeeding)", "samhita": "Kashyapa Samhita (Sutra, Sharira & Lehadhyaya)", "daily_slot": "Ashtanga Hridaya Sutra Ch. 25–27", "rev_cue": "Revise Day 24 (1d: 20 Yonivyapad & Ch. Chi 30) + Day 22 (3d: Garbha)"}, {"day": 26, "date_iso": "2027-01-07", "date_disp": "Thu, 07 Jan 2027", "date_short": "07 Jan (Thu)", "week": "W4", "kind": "Study", "subject": "Kaumarabhritya (Part 2)", "bams_mod": "Ayurveda: Balagraha (9/12), Phakka, Parigarbhika, Ksheeralasaka, Kukoonaka, Talukantaka, Ahiputana | Modern: Growth Milestones, National Immunization Schedule (UIP), PEM", "samhita": "Sushruta Uttaratantra Ch. 27–38; Ashtanga Hridaya Uttara Ch. 1–7; Kashyapa Samhita (Nidana, Vimana, Indriya & Chikitsa)", "daily_slot": "Ashtanga Hridaya Sutra Ch. 28–30", "rev_cue": "Revise Day 25 (1d: Samskara/Lehana/Kashyapa Sutra) + Day 23 (3d: Labor/Sutika)"}, {"day": 27, "date_iso": "2027-01-08", "date_disp": "Fri, 08 Jan 2027", "date_short": "08 Jan (Fri)", "week": "W4", "kind": "Study", "subject": "Kaumarabhritya (Part 3) & Kashyapa Complete", "bams_mod": "Ayurveda: Pediatric Panchakarma, Bala Matra, Kashyapa unique concepts (Vedanadhyaya, Revati Kalpa, Phakka, Amlapitta) | Modern: Pediatric Emergencies, ARI, Diarrhea/ORS, CHD", "samhita": "Kashyapa Samhita (Siddhi, Kalpa & Khilasthana complete)", "daily_slot": "Ashtanga Sangraha (High-yield unique points & Acharya differences from Hridaya)", "rev_cue": "Revise Day 26 (1d: Balagraha & Immunization) + Day 24 (3d: Yonivyapad)"}, {"day": 28, "date_iso": "2027-01-09", "date_disp": "Sat, 09 Jan 2027", "date_short": "09 Jan (Sat)", "week": "W4", "kind": "Lock-In", "subject": "SATURDAY LOCK-IN — Week 4 (Zero New Topics)", "bams_mod": "Revise Prasuti, Stri Roga & Kaumarabhritya (60%) + Week 3 Shalya/Shalakya Mistake Log (40%)", "samhita": "Rapid scan: Ch Sha 2,3,4,8 & Chi 30; Su Sha 2,3,10 & Utt 27–38; AH Sutra 16–30, Sha 1–2, Utt 1–7; Kashyapa complete; Ashtanga Sangraha", "daily_slot": "150-MCQ Cumulative Test (Weeks 1–4)", "rev_cue": "7-Day Lock-In + Day 14 Sweep of Week 3 Red items"}, {"day": 29, "date_iso": "2027-01-10", "date_disp": "Sun, 10 Jan 2027", "date_short": "10 Jan (Sun)", "week": "W5", "kind": "Study", "subject": "Dravyaguna Vigyana (Part 1)", "bams_mod": "Ayurveda: Dravya, Rasa, Guna (41), Virya, Vipaka, Prabhava, Karma, Mishraka Gana, Abhava Pratinidhi | Modern: Basic Pharmacology (PK/PD, ADR, Drug Routes)", "samhita": "Bhavaprakasha Purva Khanda (General principles & Haritakyadi/Karpuradi Varga); Charaka Sutra Ch. 4 (50 Mahakashaya)", "daily_slot": "Chakradatta (High-yield unique yogas & roga-adhikara)", "rev_cue": "Revise Day 27 (1d: Kashyapa Khila & Ashtanga Sangraha) + Day 26 (3d: Balagraha)"}, {"day": 30, "date_iso": "2027-01-11", "date_disp": "Mon, 11 Jan 2027", "date_short": "11 Jan (Mon)", "week": "W5", "kind": "Study", "subject": "Dravyaguna Vigyana (Part 2)", "bams_mod": "65 High-Yield Medicinal Plants: Botanical name, Family, Synonyms, Useful part, Rasa Panchaka, Active constituents, Karma (Haritaki to Guduchi/Guggulu)", "samhita": "Bhavaprakasha Nighantu (Guduchyadi, Pushpa, Vatadi, Amradi Varga); Sushruta Sutra Ch. 38 (37 Gana)", "daily_slot": "Yogaratnakara (Key unique formulations & clinical pearls)", "rev_cue": "Revise Day 29 (1d: Rasa Panchaka, Mishraka Gana, Chakradatta)"}, {"day": 31, "date_iso": "2027-01-12", "date_disp": "Tue, 12 Jan 2027", "date_short": "12 Jan (Tue)", "week": "W5", "kind": "Study", "subject": "Dravyaguna (AM) + Rasashastra Basics (PM)", "bams_mod": "AM: Remaining 60+ Plants (Arka, Vatsanabha, Kupilu, Bhallataka, Rasna, Shankhapushpi, etc.) & Substitutes | PM: Paribhasha, Yantra, Musha, Puta, Kosthi, Parada (18 Samskara, Bandha)", "samhita": "Bhavaprakasha Madhya & Uttara Khanda highlights; Rasaratna Samuchchaya Ch. 1–11", "daily_slot": "Bhaishajya Ratnavali (Part 1 — Jwara to Vatavyadhi formulations)", "rev_cue": "Revise Day 30 (1d: 65 Plant Botanical names/families) + Week 3 Mistake Log (15 min)"}, {"day": 32, "date_iso": "2027-01-13", "date_disp": "Wed, 13 Jan 2027", "date_short": "13 Jan (Wed)", "week": "W5", "kind": "Study", "subject": "Rasashastra (Maharasa, Uparasa, Sadharana)", "bams_mod": "Maharasa (8), Uparasa (8), Sadharana Rasa (8) — Synonyms, Types, Shodhana, Marana, Bhasma color, Puta, Dose, Anupana (Abhraka, Vaikranta, Makshika, Gandhaka, Haratala, Hingula, etc.)", "samhita": "Rasaratna Samuchchaya (Maharasa/Uparasa/Sadharana tables); Rasatarangini (key Shodhana/Marana variations)", "daily_slot": "Bhaishajya Ratnavali (Part 2 — Stri/Bala/Rasayana/Vajikarana formulations)", "rev_cue": "Revise Day 31 (1d: Remaining Plants & Parada/Putas) + Day 29 (3d: Dravyaguna basics)"}, {"day": 33, "date_iso": "2027-01-14", "date_disp": "Thu, 14 Jan 2027", "date_short": "14 Jan (Thu)", "week": "W5", "kind": "Study", "subject": "Rasashastra (Dhatu, Ratna, Visha & Formulations)", "bams_mod": "Dhatu/Loha (Shuddha, Puti, Mishra), Ratna (9), Uparatna, Sudha/Kshara/Lavana Varga, Visha-Upavisha, Bhasma Pariksha, Kupipakwa, Parpati, Pottali, Kharaliya Rasayana", "samhita": "Rasaratna Samuchchaya (Loha, Ratna, Visha); Rasatarangini (Swarna, Tamra, Loha, Vanga, Naga, Yashada Bhasma)", "daily_slot": "Sharangadhara Prathama Khanda (Ch. 1–7: Mana, Paribhasha, Nadi Pariksha)", "rev_cue": "Revise Day 32 (1d: Maharasa/Uparasa/Sadharana tables) + Day 30 (3d: Botanical names)"}, {"day": 34, "date_iso": "2027-01-15", "date_disp": "Fri, 15 Jan 2027", "date_short": "15 Jan (Fri)", "week": "W5", "kind": "Study", "subject": "Bhaishajya Kalpana & Drug Laws", "bams_mod": "Panchavidha Kashaya, Churna, Vati, Guggulu, Avaleha, Sneha Kalpana (Paka & ratios), Sandhana (Asava-Arishta), Arka, Lepa, Malahara, Pathya | Modern: Drugs & Cosmetics Act 1940, Schedule T (GMP), E(1), Rule 161B", "samhita": "Sharangadhara Madhyama Khanda (Ch. 1–12 complete)", "daily_slot": "Comparative drill: Mana Paribhasha (Magadha vs. Kalinga), Sneha/Kwatha ratios & Shelf-life table", "rev_cue": "Revise Day 33 (1d: Dhatu/Ratna/Kupipakwa) + Day 31 (3d: Parada/Putas)"}, {"day": 35, "date_iso": "2027-01-16", "date_disp": "Sat, 16 Jan 2027", "date_short": "16 Jan (Sat)", "week": "W5", "kind": "Lock-In", "subject": "SATURDAY LOCK-IN — Week 5 (Zero New Topics)", "bams_mod": "Revise Dravyaguna & RSBK tables (60%) + Week 4 Prasuti/Kaumarabhritya Mistake Log (40%)", "samhita": "Rapid scan: Bhavaprakasha; Sharangadhara Prathama & Madhyama; RRS; Rasatarangini; Chakradatta; Yogaratnakara; Bhaishajya Ratnavali", "daily_slot": "150-MCQ Cumulative Test (Weeks 1–5)", "rev_cue": "7-Day Lock-In + Day 14 Sweep of Week 4 Red items"}, {"day": 36, "date_iso": "2027-01-17", "date_disp": "Sun, 17 Jan 2027", "date_short": "17 Jan (Sun)", "week": "W6", "kind": "Study", "subject": "Rachana Sharira + Modern Anatomy", "bams_mod": "Ayurveda: Sankhya Sharira (Asthi 300/360, Sandhi 210, Peshi 500/520, Sira 700, Dhamani 24, Snayu 900, Kala 7, Ashaya, Kosthanga, Srotas), 107 Marma | Modern: Gross Anatomy (Cranial Nerves, Plexus, Thorax, Abdomen, Embryology)", "samhita": "Charaka Sharira Ch. 6–7; Sushruta Sharira Ch. 4–9; Ashtanga Hridaya Sharira Ch. 3–4", "daily_slot": "Bhela Samhita (High-yield unique points — Alochaka Pitta, Rakta Samvahana, Manas)", "rev_cue": "Revise Day 34 (1d: Sharangadhara Madhyama & GMP) + Day 33 (3d: Dhatu/Ratna)"}, {"day": 37, "date_iso": "2027-01-18", "date_disp": "Mon, 18 Jan 2027", "date_short": "18 Jan (Mon)", "week": "W6", "kind": "Study", "subject": "Kriya Sharira + Modern Physiology", "bams_mod": "Ayurveda: Tridosha (15 subtypes), Saptadhatu & Dhatu Poshana Nyaya, Trimala, 13 Agni, Koshtha, Prakriti, Ojas, Manas, Nidra | Modern: Human Physiology (CVS, Resp, Renal, Endocrine, CNS, Blood, GI)", "samhita": "Charaka Sharira Ch. 1 & 5; Sushruta Sharira Ch. 1; Ashtanga Hridaya Sharira Ch. 5–6", "daily_slot": "Harita Samhita (High-yield unique points — Vandhyatva, Jwara, Dhatu counts)", "rev_cue": "Revise Day 36 (1d: Sankhya Sharira & 107 Marma)"}, {"day": 38, "date_iso": "2027-01-19", "date_disp": "Tue, 19 Jan 2027", "date_short": "19 Jan (Tue)", "week": "W6", "kind": "Study", "subject": "Agada Tantra, Toxicology & Forensic Medicine", "bams_mod": "Ayurveda: Sthavara, Jangama, Dushi, Garavisha, 7 Visha Vega, 24 Upakrama, Sarpadansha, Luta/Vrishchika/Mushika, Agadas | Modern: Toxicology (OP, Heavy Metals, Alcohol, Snakebite), Forensic Medicine, Jurisprudence, BNS, BNSS & BSA 2023", "samhita": "Sushruta Kalpa Sthana Ch. 1–8; Charaka Chikitsa Ch. 23; Ashtanga Hridaya Uttara Ch. 35–38", "daily_slot": "Charaka Agrya Prakarana (Sutra Ch. 25 — Part 1 recall)", "rev_cue": "Revise Day 37 (1d: Kriya Sharira & Harita) + Week 4 Mistake Log (15 min)"}, {"day": 39, "date_iso": "2027-01-20", "date_disp": "Wed, 20 Jan 2027", "date_short": "20 Jan (Wed)", "week": "W6", "kind": "Study", "subject": "Swasthavritta, Yoga, PSM & ESIC Occupational Health", "bams_mod": "Ayurveda: Dinacharya, Ritucharya, Sadvritta, Trayopastambha, Janapadodhwamsa, Ashtanga Yoga, Shatkarma, Naturopathy | Modern: Epidemiology, Water/Sanitation, National Health Programs, Occupational Health, ESI Scheme (Code on Social Security, 2020; earlier ESI Act 1948)", "samhita": "Sushruta Uttaratantra Ch. 64 (Swasthavritta)", "daily_slot": "Charaka Agrya Prakarana (Sutra Ch. 25 — Part 2) + National Health Programs table", "rev_cue": "Revise Day 38 (1d: Agada Tantra & Su Kalpa 1–8) + Day 36 (3d: Marma/Sankhya)"}, {"day": 40, "date_iso": "2027-01-21", "date_disp": "Thu, 21 Jan 2027", "date_short": "21 Jan (Thu)", "week": "W6", "kind": "Study", "subject": "Padartha Vigyana, Ayurveda Itihasa & Sanskrit", "bams_mod": "Shad-Darshana, Karya-Karana, Pramana, Tantrayukti (32/36), Tachhilya, Kalpana, Commentators & Chronology (Chakrapani, Dalhana, Arunadatta, Hemadri, Jejjata, Indu), Sanskrit Grammar (Sandhi, Samasa, Vibhakti)", "samhita": "Sushruta Uttaratantra Ch. 63, 65–66 (Rasabheda, Tantrayukti, Doshabheda)", "daily_slot": "Master Commentators, Acharya Chronology & 36 Tantrayukti comparative table", "rev_cue": "Revise Day 39 (1d: Swasthavritta, Occupational Health & ESI Scheme) + Day 37 (3d: Kriya)"}, {"day": 41, "date_iso": "2027-01-22", "date_disp": "Fri, 22 Jan 2027", "date_short": "22 Jan (Fri)", "week": "W6", "kind": "Study", "subject": "Research Methodology, Medical Statistics & AYUSH Schemes", "bams_mod": "Study Designs (RCT, Cohort, Case-Control), Sampling, Bias, Mean/Median/Mode, SD/SE, P-value, Type I/II Error, t-test/Chi-square/ANOVA, Sensitivity/Specificity, Ethics, CTRI, AYUSH bodies & initiatives (NAM, NCISM, CCRAS, TKDL)", "samhita": "Cross-reference Charaka Vimana Ch. 8 (Sambhasha Vidhi & Research concepts)", "daily_slot": "Compile Master All-Syllabus Numerical & Acharya-Difference 1-Page Sheet", "rev_cue": "Revise Day 40 (1d: Padartha, Tantrayukti, Commentators) + Day 38 (3d: Visha/Agada)"}, {"day": 42, "date_iso": "2027-01-23", "date_disp": "Sat, 23 Jan 2027", "date_short": "23 Jan (Sat)", "week": "W6", "kind": "Lock-In", "subject": "SATURDAY LOCK-IN — Week 6 (Zero New Topics)", "bams_mod": "Revise Week 6 subjects (60%) + Week 5 Dravyaguna/RSBK Mistake Log (40%)", "samhita": "Rapid scan: Ch/Su/AH Sharira; Su Kalpa 1–8; Ch Chi 23; AH Utt 35–38; Su Utt 63–66; Bhela & Harita", "daily_slot": "150-MCQ Full-Syllabus Test (Weeks 1–6)", "rev_cue": "7-Day Lock-In + Full BAMS First Pass Completed!"}, {"day": 43, "date_iso": "2027-01-24", "date_disp": "Sun, 24 Jan 2027", "date_short": "24 Jan (Sun)", "week": "W7", "kind": "Consolidation", "subject": "Rapid Full Consolidation — Block 1", "bams_mod": "Kayachikitsa + Modern Medicine + Roga Nidana + Pathology/Labs + Panchakarma (1-Page Tables & Mistake Notebook ONLY)", "samhita": "Charaka Samhita (All 8 Sthanas: Sutra, Nidana, Vimana, Sharira, Indriya, Chikitsa, Kalpa, Siddhi)", "daily_slot": "100 Mixed Clinical MCQs (Official Marking Scheme)", "rev_cue": "Focus 80% on Red-tagged facts from Weeks 1–2"}, {"day": 44, "date_iso": "2027-01-25", "date_disp": "Mon, 25 Jan 2027", "date_short": "25 Jan (Mon)", "week": "W7", "kind": "Consolidation", "subject": "Rapid Full Consolidation — Block 2", "bams_mod": "Shalya Tantra + Modern Surgery/Ortho + Shalakya Tantra + Modern Ophthal/ENT (1-Page Tables & Mistake Notebook ONLY)", "samhita": "Sushruta Samhita (All 6 Sthanas: Sutra, Nidana, Sharira, Chikitsa, Kalpa, Uttaratantra)", "daily_slot": "100 Mixed Surgical/ENT/Eye MCQs", "rev_cue": "Focus 80% on Red-tagged facts & exact counts (76/94 Netra, Yantra/Shastra)"}, {"day": 45, "date_iso": "2027-01-26", "date_disp": "Tue, 26 Jan 2027", "date_short": "26 Jan (Tue)", "week": "W7", "kind": "Consolidation", "subject": "Rapid Full Consolidation — Block 3", "bams_mod": "Prasuti Tantra, Stri Roga & Modern OBG + Kaumarabhritya, Milestones & UIP Immunization", "samhita": "Ashtanga Hridaya (All 6 Sthanas) + Kashyapa Samhita (Complete) + Ashtanga Sangraha highlights", "daily_slot": "100 Mixed OBG/Peds/Samhita MCQs", "rev_cue": "Focus on Masanumasika Garbha, 20 Yonivyapad, Balagraha & Kashyapa unique points"}, {"day": 46, "date_iso": "2027-01-27", "date_disp": "Wed, 27 Jan 2027", "date_short": "27 Jan (Wed)", "week": "W7", "kind": "Consolidation", "subject": "Rapid Full Consolidation — Block 4", "bams_mod": "Dravyaguna (120+ Plants, Botanical Names, Agrya, Ganas) + Rasashastra & Bhaishajya Kalpana (Shodhana, Marana, Putas, Mana, GMP)", "samhita": "Laghutrayee (Madhava Nidana, Sharangadhara, Bhavaprakasha) + RRS, Rasatarangini, BR, Chakradatta, Yogaratnakara", "daily_slot": "100 High-Interference Rote MCQs (Dravyaguna & RSBK)", "rev_cue": "Pre-sleep active recall of volatile Bhasma colors, Putas & Botanical families"}, {"day": 47, "date_iso": "2027-01-28", "date_disp": "Thu, 28 Jan 2027", "date_short": "28 Jan (Thu)", "week": "W7", "kind": "Consolidation", "subject": "Rapid Full Consolidation — Block 5", "bams_mod": "Rachana & Kriya Sharira (Sankhya, Marma) + Agada/Forensic + Swasthavritta/Occupational Health/ESI Scheme + Padartha/Itihasa/Sanskrit + Research & Statistics", "samhita": "Bhela & Harita highlights + Charaka Agrya Prakarana (Ch. 25) + 36 Tantrayukti + Commentators", "daily_slot": "100 Mixed Pre-Clinical, ESIC & Research MCQs", "rev_cue": "Final sweep of complete Mistake Notebook before Mock Sprint"}, {"day": 48, "date_iso": "2027-01-29", "date_disp": "Fri, 29 Jan 2027", "date_short": "29 Jan (Fri)", "week": "W7", "kind": "Mock", "subject": "FULL-LENGTH MOCK TEST 1 + Official Syllabus Check", "bams_mod": "Morning: Full-Length Timed Mock Test 1 (marking scheme as per official NIA notice) | Afternoon: Deep Error-Log Repair + gap-filling against the official NIA syllabus notice (9 Nov 2026)", "samhita": "Review every Samhita question missed in Mock 1 directly from reference tables", "daily_slot": "Error-Log Repair & Negative-Marking Audit", "rev_cue": "Analyze guessing accuracy — never guess blindly on factual MCQs"}, {"day": 49, "date_iso": "2027-01-30", "date_disp": "Sat, 30 Jan 2027", "date_short": "30 Jan (Sat)", "week": "W7", "kind": "Mock", "subject": "FULL-LENGTH MOCK TEST 2 + Weak-Zone Drill", "bams_mod": "Morning: Full-Length Timed Mock Test 2 | Afternoon: Targeted drill of top 3 weakest subjects & volatile numerical tables", "samhita": "Quick flash recall of Acharya-specific count differences (Charaka vs Sushruta vs Vagbhata)", "daily_slot": "Red-Tag Rapid Fire Drill (60 min)", "rev_cue": "Bedtime Lock: Top 50 most-confused facts only"}, {"day": 50, "date_iso": "2027-01-31", "date_disp": "Sun, 31 Jan 2027", "date_short": "31 Jan (Sun)", "week": "W7", "kind": "Mock", "subject": "FULL-LENGTH MOCK TEST 3 + Final Completion Audit", "bams_mod": "Morning: Full-Length Timed Mock Test 3 | Afternoon: Final Mistake-Notebook Polish & February Exam-Readiness Plan", "samhita": "Final Verification of Zero-Omission Samhita Checklist (100% Complete!)", "daily_slot": "Confidence Audit & Light Rest", "rev_cue": "Goal Achieved: Complete BAMS + Samhita Syllabus Done by 31 Jan 2027!"}], "routine": [["1. Morning Revision (1–3–7)", "1 hr", "1 hr 15 min", "Active recall (cover answers) of yesterday's notes (Day +1) + 3-day-old 1-page tables (Day +3).", "Stops 24-hr & 72-hr memory decay", 60], ["2. Subject + Paired Samhita", "3 hrs", "4 hrs 15 min", "Study scheduled BAMS + Modern topic alongside its exact paired Samhita Sthanas. Build 1-page comparative tables.", "Integrates concepts without double-reading", 50], ["3. Daily Sutra / Sangraha Slot", "45 min", "1 hr", "Complete the fixed daily Sutra Sthana / Sangraha / Minor Samhita chapters listed for that day.", "Ensures zero Samhita backlog", 45], ["4. Timed MCQs + Mistake Log", "45 min", "1 hr", "Solve 80–100 timed MCQs (70% today's topic + 30% older topics). Log every wrong/guessed MCQ in Mistake Notebook.", "Testing effect locks long-term recall", 45], ["5. Bedtime Lock (Rote Only)", "30 min", "30 min", "Quiz yourself ONLY on today's rote Ayurveda facts (Sankhya, Dravyaguna, RSBK, Shloka keywords), then sleep—no phone.", "Sleep consolidates high-interference facts", 30]], "zeroOmission": [["Charaka Samhita (All 8 Sthanas — 120 Ch.)", [["Sutra Sthana (Ch. 1–30)", "Wk 1 (1–15), Wk 2 (16–30), Agrya re-drill Wk 6"], ["Nidana Sthana (Ch. 1–8)", "Wk 2 (Day 8)"], ["Vimana Sthana (Ch. 1–8)", "Wk 2 (Days 8–9) + Research cross-ref Wk 6"], ["Sharira Sthana (Ch. 1–8)", "Wk 4 (Ch. 2,3,4,8) & Wk 6 (Ch. 1,5,6,7)"], ["Indriya Sthana (Ch. 1–12)", "Wk 2 (Day 9)"], ["Chikitsa Sthana (Ch. 1–30)", "Wk 1 (1–22, 24–29), Wk 4 (Ch. 30), Wk 6 (Ch. 23)"], ["Kalpa Sthana (Ch. 1–12)", "Wk 2 (Day 12)"], ["Siddhi Sthana (Ch. 1–12)", "Wk 2 (Days 11–13)"]]], ["Sushruta Samhita (All 6 Sthanas — 186 Ch.)", [["Sutra Sthana (Ch. 1–46)", "Wk 3 (Days 15–17) + Ch. 38 cross-link Wk 5"], ["Nidana Sthana (Ch. 1–16)", "Wk 2 (Day 10)"], ["Sharira Sthana (Ch. 1–10)", "Wk 4 (Ch. 2,3,10) & Wk 6 (Ch. 1,4–9)"], ["Chikitsa Sthana (Ch. 1–40)", "Wk 3 (Ch. 1–30) & Wk 2 (Ch. 31–40)"], ["Kalpa Sthana (Ch. 1–8)", "Wk 6 (Day 38)"], ["Uttaratantra (Ch. 1–66)", "Wk 3 (1–26), Wk 4 (27–38), Wk 1 (39–62), Wk 6 (63–66)"]]], ["Ashtanga Hridaya (All 6 Sthanas — 120 Ch.)", [["Sutra Sthana (Ch. 1–30)", "Wk 3 (1–15) & Wk 4 (16–30)"], ["Sharira Sthana (Ch. 1–6)", "Wk 4 (Ch. 1–2) & Wk 6 (Ch. 3–6)"], ["Nidana Sthana (Ch. 1–16)", "Wk 2 (Day 10)"], ["Chikitsa Sthana (Ch. 1–22)", "Wk 1 (Days 1–6)"], ["Kalpa-Siddhi Sthana (Ch. 1–6)", "Wk 2 (Days 12–13)"], ["Uttaratantra (Ch. 1–40)", "Wk 4 (1–7), Wk 3 (8–34), Wk 6 (35–38), Wk 1 (39–40)"]]], ["Laghutrayee, Kashyapa & Other Classical Texts", [["Madhava Nidana (Purvardha & Uttarardha)", "Wk 2 (Day 11)"], ["Sharangadhara Samhita (Prathama, Madhyama, Uttara)", "Wk 5 (Prathama & Madhyama) & Wk 2 (Uttara)"], ["Bhavaprakasha (Purva/Nighantu, Madhya, Uttara)", "Wk 5 (Days 29–31)"], ["Kashyapa Samhita (Complete — incl. Khilasthana)", "Wk 4 (Days 25–27)"], ["Ashtanga Sangraha (Unique points vs. Hridaya)", "Wk 4 (Day 27)"], ["Rasaratna Samuchchaya & Rasatarangini", "Wk 5 (Days 31–33)"], ["Chakradatta, Yogaratnakara & Bhaishajya Ratnavali", "Wk 5 (Days 29–32)"], ["Bhela Samhita & Harita Samhita (Unique points)", "Wk 6 (Days 36–37)"]]], ["All 15+ BAMS Subjects, Modern Correlation & ESIC Buffer", [["Kayachikitsa + Modern Internal & Emergency Medicine", "Wk 1 (Days 1–6)"], ["Roga Nidana & Vikriti Vigyana + Modern Pathology/Labs/ECG", "Wk 2 (Days 8–11)"], ["Panchakarma + Kerala PK & Physiotherapy", "Wk 2 (Days 11–13)"], ["Shalya Tantra + Modern Surgery, Ortho & Anesthesia", "Wk 3 (Days 15–18)"], ["Shalakya Tantra + Modern Ophthalmology & ENT", "Wk 3 (Days 19–20)"], ["Prasuti Tantra & Stri Roga + Modern OBG", "Wk 4 (Days 22–24)"], ["Kaumarabhritya + Modern Pediatrics & UIP Immunization", "Wk 4 (Days 25–27)"], ["Dravyaguna Vigyana + Basic Modern Pharmacology", "Wk 5 (Days 29–31)"], ["Rasashastra & Bhaishajya Kalpana + Drugs & Cosmetics Act / GMP", "Wk 5 (Days 31–34)"], ["Rachana & Kriya Sharira + Modern Anatomy & Physiology", "Wk 6 (Days 36–37)"], ["Agada Tantra & Vyavahara Ayurveda + Forensic/BNS, BNSS & BSA", "Wk 6 (Day 38)"], ["Swasthavritta, Yoga, PSM, Occupational Health, ESI Scheme (Code on Social Security, 2020; earlier ESI Act 1948)", "Wk 6 (Day 39)"], ["Padartha Vigyana, Ayurveda Itihasa & Sanskrit", "Wk 6 (Day 40)"], ["Research Methodology, Medical Statistics & AYUSH Schemes", "Wk 6 (Day 41)"], ["3 Full-Length Timed Mocks + Official NIA Syllabus Check", "Final Sprint (Days 48–50)"]]]], "mocks": [["Sat, 19 Dec 2026 (Day 7)", "Week 1 Lock-In Test (Kayachikitsa + Modern Med + Ch Sutra 1–15)", "150 MCQs", 150], ["Sat, 26 Dec 2026 (Day 14)", "Cumulative Test 2 (Weeks 1–2: + Roga Nidana & Panchakarma)", "150 MCQs", 150], ["Sat, 02 Jan 2027 (Day 21)", "Cumulative Test 3 (Weeks 1–3: + Shalya & Shalakya)", "150 MCQs", 150], ["Sat, 09 Jan 2027 (Day 28)", "Cumulative Test 4 (Weeks 1–4: + Prasuti, Stri & Kaumarabhritya)", "150 MCQs", 150], ["Sat, 16 Jan 2027 (Day 35)", "Cumulative Test 5 (Weeks 1–5: + Dravyaguna & RSBK)", "150 MCQs", 150], ["Sat, 23 Jan 2027 (Day 42)", "Full-Syllabus Test 6 (All 6 Weeks Complete)", "150 MCQs", 150], ["Fri, 29 Jan 2027 (Day 48)", "Full-Length Timed Mock Test 1 (Official Marking Scheme)", "Full Paper", 100], ["Sat, 30 Jan 2027 (Day 49)", "Full-Length Timed Mock Test 2 (Official Marking Scheme)", "Full Paper", 100], ["Sun, 31 Jan 2027 (Day 50)", "Full-Length Timed Mock Test 3 (Official Marking Scheme)", "Full Paper", 100]], "quotes": [["अभ्यासात् प्राप्यते सिद्धिः — Abhyasat Prapyate Siddhih", "Mastery is achieved purely through steady daily repetition. One honest day beats ten days of planning."], ["निदानं पूर्वरूपाणि रूपाण्युपशयस्तथा — Madhava Nidana", "Strong fundamentals turn tricky MCQs into effortless marks. Trust your 1–3–7 revision loop."], ["योगस्थः कुरु कर्माणि — Steady Mind, Sharp Recall", "Do not worry about the exam date. Finish one solid pass by 31 January and February becomes pure victory lap."], ["श्रद्धावान् लभते ज्ञानम् — Focused Effort Wins", "Active recall feels slightly uncomfortable — that exact effort is your brain locking the fact into permanent memory."], ["Compare Side-by-Side", "Every comparative table you make today saves 3 hours of confusion in the final week."], ["ESIC Medical Officer Goal", "19 posts (10 UR) reward consistent revisers. Protect Morning Review and Saturday Lock-In."], ["नास्ति विद्यासमं चक्षुः — Knowledge is the Highest Vision", "Tick 5 small boxes today. Fifty honest days will transform your entire career."]]};
+const STORAGE_KEY = "esic_amo_50day_v2_state";
+const IDB_NAME = "ESIC_AMO_50Day_DB";
+const IDB_STORE = "kv";
+const SLOTS = [
+  ["mrev", "Morning 1-3-7 Rev"],
+  ["main", "Subject + Samhita"],
+  ["sutra", "Daily Sutra Slot"],
+  ["mcq", "Timed MCQs"],
+  ["bed", "Bedtime Lock"]
+];
+
+const RANKS = [
+  [0, "Level 1 • Shishya"],
+  [15, "Level 2 • Vaidya Sadhaka"],
+  [35, "Level 3 • Samhita Abhyasi"],
+  [60, "Level 4 • Chikitsa Nipuna"],
+  [85, "Level 5 • Roga Nidana Visharada"],
+  [100, "Level 6 • ESIC MO Ready!"]
+];
+
+function defaultState() {
+  return {
+    checks: {},
+    notes: {},
+    mcqs: {},
+    zo: {},
+    mocks: {},
+    mistakes: [],
+    track: "6hr",
+    dark: false,
+    focusMins: 0,
+    quoteIdx: 0,
+    updatedAt: 0
+  };
+}
+
+let state = defaultState();
+let storageAvailable = false;
+let activeWeek = "ALL";
+let spotlightDay = 1;
+let quizDeck = [];
+let quizPos = 0;
+
+// Timer state
+let timerTotalSec = 45 * 60;
+let timerLeftSec = 45 * 60;
+let timerRunning = false;
+let timerInterval = null;
+let timerEndAt = 0;
+let timerModeName = "Sutra / MCQ Slot";
+
+// ================= STORAGE LAYER (localStorage + IndexedDB + Embedded HTML) =================
+function testLocalStorage() {
+  try {
+    const k = "__esic_test__";
+    localStorage.setItem(k, "1");
+    localStorage.removeItem(k);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function readEmbeddedState() {
+  try {
+    const el = document.getElementById("EMBEDDED_STATE_SCRIPT");
+    if (!el) return null;
+    const parsed = JSON.parse(el.textContent.trim());
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function idbWrite(val) {
+  return new Promise(resolve => {
+    try {
+      if (!window.indexedDB) return resolve(false);
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+      req.onsuccess = () => {
+        const db = req.result;
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(val, STORAGE_KEY);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      };
+      req.onerror = () => resolve(false);
+    } catch (e) {
+      resolve(false);
+    }
+  });
+}
+
+function idbRead() {
+  return new Promise(resolve => {
+    try {
+      if (!window.indexedDB) return resolve(null);
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+      req.onsuccess = () => {
+        const db = req.result;
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const getReq = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+        getReq.onsuccess = () => resolve(getReq.result || null);
+        getReq.onerror = () => resolve(null);
+      };
+      req.onerror = () => resolve(null);
+    } catch (e) {
+      resolve(null);
+    }
+  });
+}
+
+function mergeNewest(candidates) {
+  let best = defaultState();
+  candidates.forEach(c => {
+    if (c && typeof c === "object" && (c.updatedAt || 0) >= (best.updatedAt || 0)) {
+      best = Object.assign(defaultState(), c);
+    }
+  });
+  return best;
+}
+
+function updateSaveIndicators(justSaved) {
+  const pill = document.getElementById("saveStatusPill");
+  const diag = document.getElementById("storageDiagnostic");
+  const alertBox = document.getElementById("storageAlert");
+  const timeStr = state.updatedAt ? new Date(state.updatedAt).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : "Not saved yet";
+
+  if (storageAvailable) {
+    pill.classList.remove("warn");
+    pill.textContent = justSaved ? `Saved locally ✓ (${timeStr})` : `Auto-Save Active ✓ (${timeStr})`;
+    if (diag) diag.textContent = `Status: Browser Auto-Save is WORKING ✓ (Last saved: ${timeStr})`;
+    if (alertBox) alertBox.classList.remove("show");
+  } else {
+    pill.classList.add("warn");
+    pill.textContent = "Preview Mode • Tap Save Updated HTML";
+    if (diag) diag.textContent = "Status: Browser storage blocked in this viewer — use Method 1 (Save Updated HTML) or Method 3 (Sync Code)!";
+    if (alertBox) alertBox.classList.add("show");
+  }
+}
+
+function saveState(showToastMsg) {
+  state.updatedAt = Date.now();
+  let ok = false;
+  if (storageAvailable) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      ok = true;
+    } catch (e) {
+      storageAvailable = false;
+    }
+  }
+  idbWrite(state);
+  updateSaveIndicators(ok);
+  updateStats();
+  if (showToastMsg) showToast(showToastMsg);
+}
+
+function manualSaveNow() {
+  saveState(storageAvailable ? "All progress saved to browser! ✓" : "Browser storage blocked here — downloading Saved HTML instead!");
+  if (!storageAvailable && !window.Capacitor) downloadSelfSavedHTML();
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function downloadSelfSavedHTML() {
+  state.updatedAt = Date.now();
+  const clone = document.documentElement.cloneNode(true);
+  // Clean dynamic mounts so downloaded file stays crisp & initializes cleanly
+  ["timetableMount", "todayMount", "heatmapGrid", "zoMount", "mockBody", "mistakeBody", "routineBody", "weekPills"].forEach(id => {
+    const el = clone.querySelector("#" + id);
+    if (el) el.innerHTML = "";
+  });
+  const syncBox = clone.querySelector("#syncCodeBox");
+  if (syncBox) syncBox.value = "";
+  const toastEl = clone.querySelector("#toast");
+  if (toastEl) toastEl.classList.remove("show");
+  const emb = clone.querySelector("#EMBEDDED_STATE_SCRIPT");
+  if (emb) {
+    emb.textContent = JSON.stringify(state).replace(/</g, "\\u003c");
+  }
+  const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+  const blob = new Blob([fullHtml], {type: "text/html;charset=utf-8"});
+  const a = document.createElement("a");
+  const stamp = new Date().toISOString().slice(0, 10);
+  a.href = URL.createObjectURL(blob);
+  a.download = `ESIC_AMO_50Day_Saved_${stamp}.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast("Saved Updated HTML file downloaded! Open it anytime to resume.");
+}
+
+function generateSyncCode() {
+  const jsonStr = JSON.stringify(state);
+  const code = btoa(unescape(encodeURIComponent(jsonStr)));
+  const box = document.getElementById("syncCodeBox");
+  box.value = code;
+  box.select();
+  try {
+    navigator.clipboard.writeText(code);
+    showToast("Sync code generated & copied to clipboard!");
+  } catch (e) {
+    showToast("Sync code generated! Select & copy the text box.");
+  }
+}
+
+function restoreFromSyncCode() {
+  const raw = (document.getElementById("syncCodeBox").value || "").trim();
+  if (!raw) return alert("Please paste a Sync Code into the box first.");
+  try {
+    const decoded = decodeURIComponent(escape(atob(raw)));
+    const parsed = JSON.parse(decoded);
+    state = Object.assign(defaultState(), parsed);
+    saveState("Progress restored from Sync Code! ✓");
+    renderAll();
+  } catch (e) {
+    alert("Invalid Sync Code. Make sure you copied the complete text without extra spaces.");
+  }
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ESIC_AMO_50Day_Backup.json";
+  a.click();
+  showToast("JSON Backup exported!");
+}
+
+function importBackup(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      state = Object.assign(defaultState(), JSON.parse(e.target.result));
+      saveState("JSON Backup restored! ✓");
+      renderAll();
+    } catch (err) {
+      alert("Invalid JSON backup file.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetProgress() {
+  if (!confirm("Reset ALL checked boxes, MCQs, timer logs, mock scores, and mistake log?")) return;
+  state = defaultState();
+  saveState("All progress reset.");
+  renderAll();
+}
+
+function esc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+// ================= NAVIGATION & THEME =================
+function switchTab(id) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+  const target = document.getElementById("tab-" + id);
+  if (target) target.classList.add("active");
+}
+
+function openSaveTab() {
+  switchTab("save");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function toggleDarkMode() {
+  state.dark = !state.dark;
+  applyTheme();
+  saveState();
+}
+
+function applyTheme() {
+  document.body.classList.toggle("dark", !!state.dark);
+  const btn = document.getElementById("darkBtn");
+  if (btn) btn.innerHTML = state.dark ? "&#9728; Light Mode" : "&#127769; Dark Mode";
+}
+
+// ================= QUOTES =================
+function renderQuote() {
+  const q = DATA.quotes[(state.quoteIdx || 0) % DATA.quotes.length];
+  document.getElementById("quoteTitle").textContent = q[0];
+  document.getElementById("quoteBody").textContent = q[1];
+}
+function nextQuote() {
+  state.quoteIdx = ((state.quoteIdx || 0) + 1) % DATA.quotes.length;
+  renderQuote();
+  saveState();
+}
+
+// ================= DATE & STREAK LOGIC =================
+function getCalendarDayIndex() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const iso = `${y}-${m}-${d}`;
+  const match = DATA.days.find(x => x.date_iso === iso);
+  if (match) return match.day;
+  if (iso < DATA.days[0].date_iso) return 1;
+  return 50;
+}
+
+function isDayDone(dayNum) {
+  return SLOTS.every(s => !!state.checks[`d${dayNum}_${s[0]}`]);
+}
+
+function dayCheckedCount(dayNum) {
+  return SLOTS.reduce((acc, s) => acc + (state.checks[`d${dayNum}_${s[0]}`] ? 1 : 0), 0);
+}
+
+function computeStreak() {
+  // Current run ending today; an unfinished today does not break it
+  let i = getCalendarDayIndex();
+  if (dayCheckedCount(i) < 3) i--;
+  let streak = 0;
+  while (i >= 1 && dayCheckedCount(i) >= 3) { streak++; i--; }
+  return streak;
+}
+
+// ================= CONFETTI CELEBRATION =================
+function launchConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#1E7A4C", "#DDA440", "#6EE7B7", "#F7D894", "#2B7FFF"];
+  const pieces = Array.from({length: 75}, () => ({
+    x: Math.random() * canvas.width,
+    y: -15 - Math.random() * 120,
+    r: 4 + Math.random() * 5,
+    vx: (Math.random() - 0.5) * 4,
+    vy: 2.5 + Math.random() * 4,
+    c: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * 360
+  }));
+  let frames = 0;
+  function step() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += 6;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r * 1.4);
+      ctx.restore();
+    });
+    if (++frames < 75) requestAnimationFrame(step);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(step);
+}
+
+// ================= FOCUS TIMER =================
+function playChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(528, ctx.currentTime);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.1);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 1.1);
+  } catch (e) {}
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function setTimer(mins, label) {
+  if (timerRunning) toggleTimer();
+  timerTotalSec = mins * 60;
+  timerLeftSec = timerTotalSec;
+  timerModeName = label;
+  document.getElementById("timerDisplay").textContent = formatMMSS(timerLeftSec);
+  document.getElementById("timerLabel").textContent = label;
+  document.querySelectorAll(".timer-presets .pill").forEach(b => b.classList.toggle("active", b.textContent.startsWith(mins + "m")));
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("timerStartBtn");
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    btn.innerHTML = "&#9654; Resume";
+  } else {
+    timerRunning = true;
+    timerEndAt = Date.now() + timerLeftSec * 1000;
+    btn.innerHTML = "&#10074;&#10074; Pause";
+    timerInterval = setInterval(() => {
+      timerLeftSec = Math.ceil((timerEndAt - Date.now()) / 1000);
+      document.getElementById("timerDisplay").textContent = formatMMSS(Math.max(0, timerLeftSec));
+      if (timerLeftSec <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.innerHTML = "&#9654; Start";
+        const minsDone = Math.round(timerTotalSec / 60);
+        state.focusMins = (state.focusMins || 0) + minsDone;
+        playChime();
+        launchConfetti();
+        saveState(`Great work! ${minsDone} min (${timerModeName}) logged!`);
+        renderTimerMeta();
+        timerLeftSec = timerTotalSec;
+        document.getElementById("timerDisplay").textContent = formatMMSS(timerLeftSec);
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  if (timerRunning) toggleTimer();
+  timerLeftSec = timerTotalSec;
+  document.getElementById("timerDisplay").textContent = formatMMSS(timerLeftSec);
+  document.getElementById("timerStartBtn").innerHTML = "&#9654; Start";
+}
+
+function logManualMins() {
+  state.focusMins = (state.focusMins || 0) + 30;
+  saveState("+30 focus minutes logged! ✓");
+  renderTimerMeta();
+}
+
+function renderTimerMeta() {
+  const m = state.focusMins || 0;
+  const hrs = Math.floor(m / 60);
+  const rem = m % 60;
+  document.getElementById("timerMeta").innerHTML = `Total focus time logged: <strong>${hrs} hrs ${rem} min</strong>`;
+}
+
+// ================= SPOTLIGHT & HEATMAP =================
+function jumpToCurrentDay() {
+  spotlightDay = getCalendarDayIndex();
+  renderSpotlight();
+}
+
+function shiftSpotlight(delta) {
+  spotlightDay = Math.max(1, Math.min(50, spotlightDay + delta));
+  renderSpotlight();
+}
+
+function renderSpotlight() {
+  const d = DATA.days[spotlightDay - 1];
+  const calDay = getCalendarDayIndex();
+  document.getElementById("todayHeading").textContent =
+    (d.day === calDay ? "Today's Mission" : "Spotlight") + ` — Day ${d.day} (${d.date_short})`;
+
+  const checksHtml = SLOTS.map(s => {
+    const k = `d${d.day}_${s[0]}`;
+    const checked = !!state.checks[k];
+    return `<label class="chk-label ${checked ? "checked" : ""}">
+      <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleSlot(${d.day}, '${s[0]}')">
+      <span>${s[1]}</span>
+    </label>`;
+  }).join("");
+
+  document.getElementById("todayMount").innerHTML = `
+    <div style="font-weight:800; font-size:0.98rem; margin-bottom:7px; color:var(--primary-mid);">${d.subject}</div>
+    <div class="day-grid" style="margin-bottom:8px;">
+      <div class="info-box"><strong>BAMS + Modern</strong>${d.bams_mod}</div>
+      <div class="info-box"><strong>Paired Samhita + Daily Slot</strong>${d.samhita}<br><span style="color:var(--primary-mid); font-weight:700;">Daily Slot: ${d.daily_slot}</span></div>
+      <div class="info-box rev-box"><strong>1–3–7 Revision Cue</strong>${d.rev_cue}</div>
+    </div>
+    <div class="check-row">
+      ${checksHtml}
+      <button class="btn btn-outline" style="padding:4px 10px; font-size:0.76rem;" onclick="toggleWholeDay(${d.day})">${isDayDone(d.day) ? "Uncheck Day" : "✓ Finish Whole Day"}</button>
+    </div>
+  `;
+}
+
+function renderHeatmap() {
+  const calDay = getCalendarDayIndex();
+  const grid = document.getElementById("heatmapGrid");
+  grid.innerHTML = DATA.days.map(d => {
+    const c = dayCheckedCount(d.day);
+    const cls = c === 5 ? "full" : (c > 0 ? "part" : "");
+    const todayCls = d.day === calDay ? "is-today" : "";
+    return `<div class="hm-tile ${cls} ${todayCls}" title="Day ${d.day} (${d.date_short}): ${d.subject} [${c}/5 done]" onclick="jumpToDayCard(${d.day})">D${d.day}</div>`;
+  }).join("");
+}
+
+function jumpToDayCard(dayNum) {
+  spotlightDay = dayNum;
+  renderSpotlight();
+  activeWeek = "ALL";
+  document.getElementById("statusFilter").value = "all";
+  document.getElementById("searchBox").value = "";
+  renderWeekPills();
+  renderTimetable();
+  setTimeout(() => {
+    const el = document.getElementById("day-card-" + dayNum);
+    if (el) {
+      el.scrollIntoView({behavior: "smooth", block: "center"});
+      el.classList.add("highlight-pulse");
+      setTimeout(() => el.classList.remove("highlight-pulse"), 1800);
+    }
+  }, 40);
+}
+
+// ================= TIMETABLE INTERACTION =================
+function toggleSlot(dayNum, slotKey) {
+  const wasDone = isDayDone(dayNum);
+  const k = `d${dayNum}_${slotKey}`;
+  state.checks[k] = !state.checks[k];
+  const nowDone = isDayDone(dayNum);
+  if (!wasDone && nowDone) {
+    launchConfetti();
+    saveState(`Day ${dayNum} 100% Complete! Amazing consistency!`);
+  } else {
+    saveState();
+  }
+  renderSpotlight();
+  renderHeatmap();
+  renderTimetable();
+}
+
+function toggleWholeDay(dayNum) {
+  const makeDone = !isDayDone(dayNum);
+  SLOTS.forEach(s => { state.checks[`d${dayNum}_${s[0]}`] = makeDone; });
+  if (makeDone) {
+    launchConfetti();
+    saveState(`Day ${dayNum} marked 100% Complete!`);
+  } else {
+    saveState();
+  }
+  renderSpotlight();
+  renderHeatmap();
+  renderTimetable();
+}
+
+function updateNote(dayNum, val) {
+  state.notes["d" + dayNum] = val;
+  saveState();
+}
+
+function updateMCQs(dayNum, val) {
+  const n = Math.max(0, parseInt(val, 10) || 0);
+  state.mcqs["d" + dayNum] = n;
+  saveState();
+}
+
+function renderWeekPills() {
+  const wrap = document.getElementById("weekPills");
+  const items = [{id: "ALL", label: "All 50 Days"}].concat(
+    DATA.weeks.map((w, i) => ({id: w.id, label: i < 6 ? "Week " + (i+1) : "Final 8 Days"}))
+  );
+  wrap.innerHTML = items.map(it =>
+    `<button class="pill ${activeWeek === it.id ? "active" : ""}" onclick="selectWeek('${it.id}')">${it.label}</button>`
+  ).join("");
+}
+
+function selectWeek(wk) {
+  activeWeek = wk;
+  renderWeekPills();
+  renderTimetable();
+}
+
+function renderTimetable() {
+  const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+  const st = document.getElementById("statusFilter").value;
+  const calDay = getCalendarDayIndex();
+  const mount = document.getElementById("timetableMount");
+  let html = "";
+
+  DATA.weeks.forEach(wk => {
+    if (activeWeek !== "ALL" && activeWeek !== wk.id) return;
+    const wkDays = DATA.days.filter(d => {
+      if (d.week !== wk.id) return false;
+      const done = isDayDone(d.day);
+      if (st === "done" && !done) return false;
+      if (st === "pending" && done) return false;
+      if (q) {
+        const hay = `${d.date_disp} ${d.subject} ${d.bams_mod} ${d.samhita} ${d.daily_slot} ${d.rev_cue}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (!wkDays.length) return;
+
+    const doneCount = DATA.days.filter(d => d.week === wk.id && isDayDone(d.day)).length;
+    const totalWk = DATA.days.filter(d => d.week === wk.id).length;
+
+    html += `<div class="week-header" style="background:${wk.color}">
+      <h3>${wk.title} <span style="font-weight:400; font-size:0.84rem; opacity:0.9">(${wk.dates})</span></h3>
+      <span class="week-badge">${doneCount} / ${totalWk} Days Done</span>
+    </div><div class="day-list">`;
+
+    wkDays.forEach(d => {
+      const clsKind = d.kind === "Lock-In" ? "lockin" : (d.kind === "Mock" ? "mock" : (d.kind === "Consolidation" ? "consolidation" : ""));
+      const done = isDayDone(d.day);
+      const noteVal = esc(state.notes["d" + d.day] || "");
+      const mcqVal = state.mcqs["d" + d.day] || "";
+      const checksHtml = SLOTS.map(s => {
+        const k = `d${d.day}_${s[0]}`;
+        const checked = !!state.checks[k];
+        return `<label class="chk-label ${checked ? "checked" : ""}"><input type="checkbox" ${checked ? "checked" : ""} onchange="toggleSlot(${d.day}, '${s[0]}')"><span>${s[1]}</span></label>`;
+      }).join("");
+
+      html += `<div id="day-card-${d.day}" class="day-card ${clsKind} ${done ? "completed" : ""}">
+        <div class="day-top">
+          <div class="day-title-wrap">
+            <span class="day-num">DAY ${d.day}</span>
+            <span class="day-date">${d.date_disp}</span>
+            ${d.day === calDay ? '<span class="today-tag">Today</span>' : ''}
+            <span class="day-subject">&mdash; ${d.subject}</span>
+          </div>
+          <button class="btn btn-outline no-print" style="padding:3px 9px; font-size:0.75rem;" onclick="toggleWholeDay(${d.day})">${done ? "✓ Completed" : "Mark Day Done"}</button>
+        </div>
+        <div class="day-grid">
+          <div class="info-box"><strong>BAMS + Modern Topics</strong>${d.bams_mod}</div>
+          <div class="info-box"><strong>Paired Samhita Sthanas</strong>${d.samhita}</div>
+          <div class="info-box"><strong>Daily Sutra / Test Slot</strong>${d.daily_slot}</div>
+          <div class="info-box rev-box"><strong>1–3–7 Rolling Revision Cue</strong>${d.rev_cue}</div>
+        </div>
+        <div class="check-row">
+          ${checksHtml}
+          <input class="mcq-input" type="number" min="0" value="${esc(mcqVal)}" placeholder="MCQs done" title="Number of MCQs solved on Day ${d.day}" oninput="updateMCQs(${d.day}, this.value)">
+          <input class="note-input" type="text" value="${noteVal}" placeholder="Quick study note / weak area..." oninput="updateNote(${d.day}, this.value)">
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  mount.innerHTML = html || `<div class="card"><p style="color:var(--muted)">No matching days found for this filter.</p></div>`;
+}
+
+// ================= ROUTINE =================
+function setTrack(t, skipSave) {
+  state.track = t;
+  document.getElementById("btn6hr").classList.toggle("active", t === "6hr");
+  document.getElementById("btn8hr").classList.toggle("active", t === "8hr");
+  document.getElementById("durColHead").textContent = t === "6hr" ? "Duration (6-Hr)" : "Duration (8-Hr)";
+  renderRoutine();
+  if (!skipSave) saveState();
+}
+
+function renderRoutine() {
+  document.getElementById("routineBody").innerHTML = DATA.routine.map(r => `
+    <tr>
+      <td><strong>${r[0]}</strong></td>
+      <td><strong>${state.track === "6hr" ? r[1] : r[2]}</strong></td>
+      <td>${r[3]}</td>
+      <td style="color:var(--muted)">${r[4]}</td>
+    </tr>
+  `).join("");
+}
+
+// ================= ZERO OMISSION CHECKLIST =================
+function renderZO() {
+  const mount = document.getElementById("zoMount");
+  let idx = 0;
+  let totalChecked = 0;
+  let totalItems = 0;
+  mount.innerHTML = DATA.zeroOmission.map(group => {
+    let gDone = 0;
+    const gTotal = group[1].length;
+    const itemsHtml = group[1].map(it => {
+      const k = "zo_" + (idx++);
+      const checked = !!state.zo[k];
+      if (checked) { gDone++; totalChecked++; }
+      totalItems++;
+      return `<label class="zo-item">
+        <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleZO('${k}')">
+        <div><strong style="${checked ? 'text-decoration:line-through; color:var(--success);' : ''}">${it[0]}</strong><span class="zo-when">Scheduled: ${it[1]}</span></div>
+      </label>`;
+    }).join("");
+    const pct = Math.round((gDone / gTotal) * 100);
+    return `<div class="zo-card">
+      <div class="zo-head"><span>${group[0]}</span><span>${gDone}/${gTotal}</span></div>
+      <div class="zo-mini-bar"><div class="zo-mini-fill" style="width:${pct}%"></div></div>
+      ${itemsHtml}
+    </div>`;
+  }).join("");
+  document.getElementById("zoSummaryBadge").textContent = `${totalChecked} / ${totalItems} Completed`;
+}
+
+function toggleZO(k) {
+  state.zo[k] = !state.zo[k];
+  saveState();
+  renderZO();
+}
+
+// ================= MOCKS & MISTAKE QUIZ =================
+function renderMocks() {
+  document.getElementById("mockBody").innerHTML = DATA.mocks.map((m, i) => {
+    const rec = state.mocks[i] || {score: "", acc: "", weak: ""};
+    return `<tr>
+      <td><strong>${m[0]}</strong></td>
+      <td>${m[1]}</td>
+      <td>${m[2]}</td>
+      <td><input class="score-input" value="${esc(rec.score)}" placeholder="e.g. 122/150" oninput="saveMock(${i},'score',this.value)"></td>
+      <td><input class="score-input" value="${esc(rec.acc)}" placeholder="e.g. 84%" oninput="saveMock(${i},'acc',this.value)"></td>
+      <td><input class="note-input" style="width:100%" value="${esc(rec.weak)}" placeholder="Weak topic to revise..." oninput="saveMock(${i},'weak',this.value)"></td>
+    </tr>`;
+  }).join("");
+}
+
+function saveMock(i, field, val) {
+  if (!state.mocks[i]) state.mocks[i] = {};
+  state.mocks[i][field] = val;
+  saveState();
+}
+
+function addMistake() {
+  const subj = document.getElementById("mSubject").value.trim();
+  const cue = document.getElementById("mCue").value.trim();
+  const fact = document.getElementById("mFact").value.trim();
+  const tag = document.getElementById("mTag").value;
+  if (!subj && !cue && !fact) return;
+  state.mistakes.unshift({id: Date.now(), subj: subj || "General", cue: cue || "Key Fact", fact: fact || "-", tag});
+  document.getElementById("mSubject").value = "";
+  document.getElementById("mCue").value = "";
+  document.getElementById("mFact").value = "";
+  saveState("Added to Mistake Notebook! ✓");
+  renderMistakes();
+}
+
+function cycleTag(id) {
+  const order = ["RED", "YELLOW", "GREEN"];
+  const item = state.mistakes.find(x => x.id === id);
+  if (item) {
+    item.tag = order[(order.indexOf(item.tag) + 1) % order.length];
+    saveState();
+    renderMistakes();
+  }
+}
+
+function deleteMistake(id) {
+  state.mistakes = state.mistakes.filter(x => x.id !== id);
+  saveState();
+  renderMistakes();
+}
+
+function renderMistakes() {
+  const body = document.getElementById("mistakeBody");
+  if (!state.mistakes.length) {
+    body.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">No mistakes logged yet. Add missed MCQs above and use <strong>Quiz My Red &amp; Yellow Mistakes</strong> for fast active recall!</td></tr>`;
+    return;
+  }
+  body.innerHTML = state.mistakes.map(m => {
+    const cls = m.tag === "RED" ? "tag-red" : (m.tag === "YELLOW" ? "tag-yel" : "tag-grn");
+    return `<tr>
+      <td><strong>${esc(m.subj)}</strong></td>
+      <td>${esc(m.cue || "Key Recall")}</td>
+      <td>${esc(m.fact)}</td>
+      <td><span class="${cls}" title="Tap to change status" onclick="cycleTag(${Number(m.id)})">${esc(m.tag)}</span></td>
+      <td class="no-print"><button class="btn btn-outline" style="padding:3px 8px; font-size:0.74rem" onclick="deleteMistake(${Number(m.id)})">Delete</button></td>
+    </tr>`;
+  }).join("");
+}
+
+function startQuiz() {
+  quizDeck = state.mistakes.filter(m => m.tag === "RED" || m.tag === "YELLOW");
+  if (!quizDeck.length) {
+    showToast("Add some RED or YELLOW mistakes first to launch Flashcard Quiz!");
+    return;
+  }
+  quizPos = 0;
+  document.getElementById("quizBox").classList.add("show");
+  showQuizCard();
+}
+
+function showQuizCard() {
+  const c = quizDeck[quizPos % quizDeck.length];
+  document.getElementById("quizCounter").textContent = `Card ${(quizPos % quizDeck.length) + 1} of ${quizDeck.length} (${c.tag})`;
+  document.getElementById("quizSubject").textContent = `[${c.subj}] ${c.cue || "Recall the missed fact:"}`;
+  const ans = document.getElementById("quizAnswer");
+  ans.textContent = c.fact;
+  ans.style.display = "none";
+  document.getElementById("revealBtn").style.display = "inline-flex";
+}
+
+function revealQuizAnswer() {
+  document.getElementById("quizAnswer").style.display = "block";
+  document.getElementById("revealBtn").style.display = "none";
+}
+
+function markQuizMastered() {
+  const c = quizDeck[quizPos % quizDeck.length];
+  const orig = state.mistakes.find(x => x.id === c.id);
+  if (orig) {
+    orig.tag = orig.tag === "RED" ? "YELLOW" : "GREEN";
+    saveState("Tag upgraded! Great recall!");
+    renderMistakes();
+  }
+  nextQuizCard();
+}
+
+function nextQuizCard() {
+  quizDeck = state.mistakes.filter(m => m.tag === "RED" || m.tag === "YELLOW");
+  if (!quizDeck.length) {
+    launchConfetti();
+    showToast("All Red & Yellow mistakes mastered! Amazing!");
+    closeQuiz();
+    return;
+  }
+  quizPos = (quizPos + 1) % quizDeck.length;
+  showQuizCard();
+}
+
+function closeQuiz() {
+  document.getElementById("quizBox").classList.remove("show");
+}
+
+// ================= STATS & RANK =================
+function updateStats() {
+  const totalSlots = DATA.days.length * SLOTS.length;
+  let checkedSlots = 0;
+  let doneDays = 0;
+  DATA.days.forEach(d => {
+    const c = dayCheckedCount(d.day);
+    checkedSlots += c;
+    if (c === SLOTS.length) doneDays++;
+  });
+  const totalZO = DATA.zeroOmission.reduce((acc, g) => acc + g[1].length, 0);
+  const checkedZO = Object.values(state.zo).filter(Boolean).length;
+  const totalMCQs = Object.values(state.mcqs).reduce((a, b) => a + (parseInt(b, 10) || 0), 0);
+  const pct = Math.round(((checkedSlots + checkedZO) / (totalSlots + totalZO)) * 100);
+  const xp = checkedSlots * 10 + checkedZO * 20 + Math.floor(totalMCQs / 10) * 5 + Math.floor((state.focusMins || 0) / 15) * 5;
+
+  let rankLabel = RANKS[0][1];
+  RANKS.forEach(r => { if (pct >= r[0]) rankLabel = r[1]; });
+
+  document.getElementById("rankBadge").textContent = rankLabel;
+  document.getElementById("statPct").textContent = pct + "%";
+  document.getElementById("statXP").textContent = `${xp.toLocaleString()} XP earned`;
+  document.getElementById("statDays").textContent = `${doneDays} / 50`;
+  document.getElementById("statTasks").textContent = `${checkedSlots} / ${totalSlots} daily slots`;
+  document.getElementById("statStreak").textContent = `${computeStreak()} Days`;
+  const calDay = getCalendarDayIndex();
+  document.getElementById("statCountdown").textContent = `Day ${calDay} of 50 • ${Math.max(0, 50 - calDay)} days left`;
+  document.getElementById("statMCQs").textContent = totalMCQs.toLocaleString();
+  document.getElementById("statZO").textContent = `${checkedZO} / ${totalZO}`;
+  document.getElementById("statFocusMins").textContent = `${state.focusMins || 0} min timer logged`;
+  document.getElementById("progressBar").style.width = pct + "%";
+}
+
+function renderAll() {
+  applyTheme();
+  renderQuote();
+  setTrack(state.track || "6hr", true);
+  renderWeekPills();
+  renderSpotlight();
+  renderHeatmap();
+  renderTimetable();
+  renderZO();
+  renderMocks();
+  renderMistakes();
+  renderTimerMeta();
+  updateStats();
+  updateSaveIndicators(false);
+}
+
+// ================= BOOTSTRAP =================
+async function init() {
+  if (window.Capacitor) document.body.classList.add("in-app");
+  storageAvailable = testLocalStorage();
+  let lsState = null;
+  if (storageAvailable) {
+    try { lsState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
+  }
+  const embState = readEmbeddedState();
+  const idbState = await idbRead();
+  state = mergeNewest([lsState, embState, idbState]);
+  spotlightDay = getCalendarDayIndex();
+  renderAll();
+}
+
+init();
+</script>
+</body>
+</html>
