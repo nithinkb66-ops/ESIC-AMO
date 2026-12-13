@@ -22,6 +22,9 @@ jobs:
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "ESIC AMO Prep" com.nithin.esicamo --web-dir www
           npx cap add android
+          mkdir assets && cp ../icon.png assets/logo.png
+          npm install -D @capacitor/assets
+          npx capacitor-assets generate --android --iconBackgroundColor '#143A2B' --splashBackgroundColor '#143A2B'
       - name: Build APK
         run: |
           cd app/android
